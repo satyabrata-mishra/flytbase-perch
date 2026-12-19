@@ -71,7 +71,7 @@ export default function Home() {
           {mission.summary.summary}</p>
       </div>
 
-      <nav className="flex gap-1 overflow-x-auto border-b border-ink-700" role="tablist">
+      <nav className="flex flex-wrap gap-x-1 border-b border-ink-700" role="tablist">
         {TABS.map(([id, label]) => (
           <button key={id} role="tab" aria-selected={tab === id} onClick={() => setTab(id)}
             className={`-mb-px whitespace-nowrap border-b-2 px-3 py-2 text-sm transition-colors ${tab === id ? "border-brand text-slate-50" : "border-transparent text-slate-400 hover:text-slate-200"}`}>
