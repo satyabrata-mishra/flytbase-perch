@@ -1,4 +1,4 @@
-# Render blueprint: one free web service built from the Dockerfile.
+# Render blueprint: one free web service built from the Dockerfile (dashboard + API on one URL).
 services:
   - type: web
     name: perch-drone-analyst
@@ -6,5 +6,9 @@ services:
     plan: free
     healthCheckPath: /api/health
     envVars:
+      - key: PERCH_PROVIDER
+        value: groq
+      - key: GROQ_API_KEY
+        sync: false   # secret: Render asks for it when the blueprint is created
       - key: ANTHROPIC_API_KEY
-        sync: false   # set in the Render dashboard; optional
+        sync: false   # optional: only if PERCH_PROVIDER is switched back to anthropic

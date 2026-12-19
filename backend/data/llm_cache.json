@@ -318,6 +318,31 @@
   ],
   "severity": "medium"
  },
+ "9cbab7a3b4f38261c6577318": {
+  "assumptions": [
+   "\"anyone\" interpreted as person",
+   "\"hoodie\" mapped to attire_any",
+   "night hours defined as 22:00-05:30"
+  ],
+  "category": "security",
+  "cooldown_min": 15,
+  "explanation": "Alert when a person wearing a hoodie is detected during night hours.",
+  "id": "hoodie_night_alert",
+  "message": "{subject} in a hoodie detected at night",
+  "name": "Hoodie at Night",
+  "scope": "entity",
+  "severity": "high",
+  "unsupported": [],
+  "when": {
+   "attire_any": [
+    "hoodie"
+   ],
+   "cls": [
+    "person"
+   ],
+   "night": true
+  }
+ },
  "9d990c346fa8b2b1d4d0acf1": {
   "headline": "Unidentified person in grey hoodie observed at Loading Bay after hours",
   "reasoning": "P-02 is not on the allowlist, has never been seen in the past 14 days, and was first seen after 22:00, a time with zero prior unknown sightings. This deviation from the 14\u2011day pattern suggests a possible unauthorized intrusion.",
@@ -327,6 +352,29 @@
    "Review CCTV footage of the Loading Bay and entry logs for P-02 and correlate with vehicle V-03 activity."
   ],
   "severity": "high"
+ },
+ "beb5888e28ffe75a372602cd": {
+  "assumptions": [
+   "'fence' interpreted as north_fence zone"
+  ],
+  "category": "security",
+  "cooldown_min": 15,
+  "explanation": "Alert when an animal is detected in the north fence or substation zones.",
+  "id": "animal_near_fence_or_substation",
+  "message": "{subject} at {zone}",
+  "name": "Animal near fence or substation",
+  "scope": "entity",
+  "severity": "medium",
+  "unsupported": [],
+  "when": {
+   "cls": [
+    "animal"
+   ],
+   "zone": [
+    "north_fence",
+    "substation"
+   ]
+  }
  },
  "ca516029da66cd52ab1dc102": {
   "answer": "During the night the depot saw several unauthorized activities:\n\n- At 23:38 a blue Ford F150 (V-03) entered the main gate after hours, later returning and idling in the loading bay for about 12 minutes (23:52) with its headlights off [F256][F270].  \n- A man in a grey hoodie (P-02) was detected at the loading bay at 23:43, then attempted to open the warehouse door at 23:46 [F261][F264].  \n- At 00:01 a different individual in a dark jacket (P-05) arrived at the main gate and loitered there for roughly 4 minutes before 00:05 [F279][F283].\n\nAll of these events triggered high- or critical-severity alerts for after-hours entry and loitering.",
