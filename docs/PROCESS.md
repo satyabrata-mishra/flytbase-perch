@@ -137,5 +137,3 @@ and the fire in 2 of 11. The plan keeps the target in view.
   robustness section). The reworded sets have one author each; a real VLM over real footage would be the true test.
 - Identity from captions relies on attire/colour; two people in identical clothing would merge.
 
-## 5. Prompt log
-(appended as the build goes)
