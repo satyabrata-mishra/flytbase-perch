@@ -22,6 +22,12 @@ ZONE_TOLERANCE = {"vehicle": timedelta(minutes=20), "person": timedelta(minutes=
 VISIT_GAP = timedelta(hours=3)
 
 
+def _same(key: str, va, vb) -> bool:
+    """'truck' is a less specific word for a box truck or a pickup, not a different vehicle."""
+    return va == vb or (key == "type" and bool(va) and bool(vb) and
+                        ({va, vb} <= {"pickup", "truck"} or {va, vb} <= {"box_truck", "truck"}))
+
+
 def attrs_match(cls: str, a: dict, b: dict) -> bool:
     """Do two attribute sets describe the same physical object?"""
     if cls == "vehicle":
@@ -34,7 +40,7 @@ def attrs_match(cls: str, a: dict, b: dict) -> bool:
         for k in VEHICLE_KEYS:
             va, vb = a.get(k), b.get(k)
             if va and vb:
-                if va != vb and not (k == "type" and {va, vb} <= {"pickup", "truck"}):
+                if not _same(k, va, vb):
                     return False
                 agree += 1
         return agree >= 2
@@ -134,7 +140,7 @@ class EntityMemory:
             m = k.match
             if m.get("cls") != e.cls:
                 continue
-            if all(e.attrs.get(key) == val for key, val in m.items() if key != "cls"):
+            if all(_same(key, e.attrs.get(key), val) for key, val in m.items() if key != "cls"):
                 e.known_id, e.known_label = k.id, k.label
                 e.known_in_schedule = k.in_schedule(ts)
                 return

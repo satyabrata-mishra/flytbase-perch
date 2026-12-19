@@ -145,6 +145,34 @@ def events():
     return _store().events()
 
 
+@app.get("/api/robustness")
+def robustness():
+    """Scores on re-captioned frames (scripts/robustness.py). Before = before the parser fixes."""
+    d = DATA / "robustness"
+    if not (d / "results.json").exists():
+        raise HTTPException(404, "run scripts/robustness.py first")
+    final = json.loads((d / "results.json").read_text(encoding="utf-8"))
+    before = {}
+    # each set's score from the run before the parser was fixed on it
+    for f, key in (("results_before_fixes.json", "reworded_v1"), ("results_heldout_first_run.json", "heldout_gpt-oss-120b")):
+        if (d / f).exists():
+            before[key] = json.loads((d / f).read_text(encoding="utf-8"))[key]
+
+    def row(r):
+        s = r.get("lenient") or r["strict"]
+        return {k: s[k] for k in ("perception_precision", "perception_recall", "identity_accuracy",
+                                  "alert_precision", "alert_recall", "raised", "expected")}
+    sets = [
+        ("original", "Original scripted captions", "scenario script", "baseline"),
+        ("reworded_v1", "Reworded by hand (synonyms, other phrasing)", "Claude, as test author", "dev: parser fixed on it"),
+        ("heldout_gpt-oss-120b", "Re-captioned by another model, natural style", "gpt-oss-120b", "held-out, then fixed on it"),
+        ("heldout_gpt-oss-120b_terse", "Re-captioned by another model, terse operator log", "gpt-oss-120b", "held-out, never tuned on"),
+    ]
+    return [{"id": k, "label": label, "author": author, "role": role, "after": row(final[k]),
+             "before": row(before[k]) if k in before and k != "original" else None}
+            for k, label, author, role in sets if k in final]
+
+
 @app.get("/api/entities")
 def entities():
     return _store().entities()

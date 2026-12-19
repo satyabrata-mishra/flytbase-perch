@@ -353,6 +353,122 @@
   ],
   "severity": "high"
  },
+ "a4e4dcf24653c69e20ef90ad": {
+  "captions": [
+   {
+    "caption": "A silver Toyota Corolla is parked alone in the quiet parking lot, with no people in sight.",
+    "frame_id": 140
+   },
+   {
+    "caption": "The silver Toyota Corolla sits stationary in the empty parking area, the lot silent.",
+    "frame_id": 148
+   },
+   {
+    "caption": "A lone silver Toyota Corolla remains parked in the quiet lot, no one visible.",
+    "frame_id": 156
+   },
+   {
+    "caption": "The silver Toyota Corolla is parked in the silent parking lot, with no pedestrians around.",
+    "frame_id": 164
+   },
+   {
+    "caption": "The silver Toyota Corolla stays still in the parking lot, showing no movement.",
+    "frame_id": 172
+   },
+   {
+    "caption": "The silver Toyota Corolla is motionless in the parking area.",
+    "frame_id": 180
+   },
+   {
+    "caption": "A silver Toyota Corolla is parked in the quiet lot, no people present.",
+    "frame_id": 188
+   },
+   {
+    "caption": "The silver Toyota Corolla remains unmoving in the parking lot.",
+    "frame_id": 196
+   },
+   {
+    "caption": "A woman wearing a high\u2011visibility vest walks toward the silver Toyota Corolla in the parking lot.",
+    "frame_id": 206
+   },
+   {
+    "caption": "The silver Toyota Corolla drives out through the main gate.",
+    "frame_id": 209
+   },
+   {
+    "caption": "A security guard in a black uniform walks past the warehouse door on patrol.",
+    "frame_id": 220
+   },
+   {
+    "caption": "Light smoke is rising from a dumpster beside the warehouse door.",
+    "frame_id": 224
+   },
+   {
+    "caption": "Smoke thickens near the dumpster by the warehouse door, with small flames visible.",
+    "frame_id": 226
+   },
+   {
+    "caption": "The black\u2011uniformed security guard uses a fire extinguisher on the dumpster.",
+    "frame_id": 229
+   },
+   {
+    "caption": "The dumpster fire is out, the guard in black stands nearby, and no smoke remains.",
+    "frame_id": 234
+   },
+   {
+    "caption": "A blue Ford F\u2011150 pickup enters the depot through the main gate with its headlights off.",
+    "frame_id": 256
+   },
+   {
+    "caption": "The blue Ford F\u2011150 is parked at the loading bay, its engine turned off.",
+    "frame_id": 258
+   },
+   {
+    "caption": "The blue Ford F\u2011150 stays parked at the loading bay while a man in a grey hoodie stands beside it.",
+    "frame_id": 261
+   },
+   {
+    "caption": "A man in a grey hoodie stands at the warehouse door, trying the handle.",
+    "frame_id": 264
+   },
+   {
+    "caption": "The grey\u2011hooded man remains at the warehouse door, looking around.",
+    "frame_id": 267
+   },
+   {
+    "caption": "The blue Ford pickup stays idle at the loading bay as the man in the grey hoodie walks back to it.",
+    "frame_id": 270
+   },
+   {
+    "caption": "The blue Ford F\u2011150 leaves the depot through the main gate, its headlights still off.",
+    "frame_id": 273
+   },
+   {
+    "caption": "A person in a dark jacket stands outside the main gate.",
+    "frame_id": 279
+   },
+   {
+    "caption": "The dark\u2011jacketed person stays at the main gate, peering through the bars.",
+    "frame_id": 281
+   },
+   {
+    "caption": "The individual in the dark jacket paces along the main gate.",
+    "frame_id": 283
+   },
+   {
+    "caption": "The person wearing a dark jacket stands at the main gate, using a phone.",
+    "frame_id": 285
+   },
+   {
+    "caption": "The dark\u2011jacketed individual walks away from the main gate heading east.",
+    "frame_id": 288
+   },
+   {
+    "caption": "A fox moves along the north perimeter fence.",
+    "frame_id": 297
+   }
+  ]
+ },
  "beb5888e28ffe75a372602cd": {
   "assumptions": [
    "'fence' interpreted as north_fence zone"
@@ -406,6 +522,122 @@
    "Confirm the presence and status of the allowlisted night guard and maintain continuous visual monitoring of the area until the hazard is cleared"
   ],
   "severity": "critical"
+ },
+ "d25cfcee1756e336f756e3f3": {
+  "captions": [
+   {
+    "caption": "Silver Toyota Corolla parked, lot empty, no ppl visible.",
+    "frame_id": 140
+   },
+   {
+    "caption": "Silver Toyota Corolla parked, lot empty, no ppl visible.",
+    "frame_id": 148
+   },
+   {
+    "caption": "Silver Toyota Corolla parked, lot empty, no ppl visible.",
+    "frame_id": 156
+   },
+   {
+    "caption": "Silver Toyota Corolla parked, lot empty, no ppl visible.",
+    "frame_id": 164
+   },
+   {
+    "caption": "Silver Toyota Corolla stationary, no movement.",
+    "frame_id": 172
+   },
+   {
+    "caption": "Silver Toyota Corolla stationary, no movement.",
+    "frame_id": 180
+   },
+   {
+    "caption": "Silver Toyota Corolla parked, lot quiet, no ppl.",
+    "frame_id": 188
+   },
+   {
+    "caption": "Silver Toyota Corolla idle, no movement.",
+    "frame_id": 196
+   },
+   {
+    "caption": "Woman w/ hi-vis vest walking toward silver Corolla in lot.",
+    "frame_id": 206
+   },
+   {
+    "caption": "Silver Corolla exiting via main gate.",
+    "frame_id": 209
+   },
+   {
+    "caption": "Security guard in black uniform patrolling past warehouse door.",
+    "frame_id": 220
+   },
+   {
+    "caption": "Light smoke rising from dumpster by warehouse door.",
+    "frame_id": 224
+   },
+   {
+    "caption": "Smoke thickening at dumpster near warehouse door, small flames visible.",
+    "frame_id": 226
+   },
+   {
+    "caption": "Guard in black uniform using fire extinguisher on dumpster.",
+    "frame_id": 229
+   },
+   {
+    "caption": "Dumpster fire out, guard standing by, no smoke.",
+    "frame_id": 234
+   },
+   {
+    "caption": "Blue Ford F-150 pickup entering main gate, headlights off.",
+    "frame_id": 256
+   },
+   {
+    "caption": "Blue Ford F-150 parked at loading bay, engine off.",
+    "frame_id": 258
+   },
+   {
+    "caption": "Blue F-150 still at loading bay, man in grey hoodie beside vehicle.",
+    "frame_id": 261
+   },
+   {
+    "caption": "Man in grey hoodie at warehouse door, testing handle.",
+    "frame_id": 264
+   },
+   {
+    "caption": "Man in grey hoodie still at door, looking around.",
+    "frame_id": 267
+   },
+   {
+    "caption": "Blue Ford pickup idle at loading bay, hoodie man walking back to it.",
+    "frame_id": 270
+   },
+   {
+    "caption": "Blue Ford F-150 leaving main gate, headlights still off.",
+    "frame_id": 273
+   },
+   {
+    "caption": "Person in dark jacket standing outside main gate.",
+    "frame_id": 279
+   },
+   {
+    "caption": "Person in dark jacket still at gate, looking through bars.",
+    "frame_id": 281
+   },
+   {
+    "caption": "Person in dark jacket pacing along main gate.",
+    "frame_id": 283
+   },
+   {
+    "caption": "Person in dark jacket at gate, using phone.",
+    "frame_id": 285
+   },
+   {
+    "caption": "Person in dark jacket walking east away from main gate.",
+    "frame_id": 288
+   },
+   {
+    "caption": "Fox moving along north perimeter fence.",
+    "frame_id": 297
+   }
+  ]
  },
  "dcf0787039f3a7cd0f4e924e": {
   "headline": "Unauthorized individual P-02 tampering with Warehouse Door after hours",
@@ -468,6 +700,246 @@
    "Log the vehicle\u2019s movements and continue to monitor for any further activity"
   ],
   "severity": "low"
+ },
+ "ebda78fbeffca52bc2db3c27": {
+  "captions": [
+   {
+    "caption": "Silver Toyota Corolla (MH12AB1234) entering main gate.",
+    "frame_id": 22
+   },
+   {
+    "caption": "Silver Toyota Corolla parked lot; woman hi\u2011vis vest walking to office.",
+    "frame_id": 24
+   },
+   {
+    "caption": "Woman hi\u2011vis vest unlocking office door.",
+    "frame_id": 26
+   },
+   {
+    "caption": "Silver Toyota Corolla parked; lot quiet, no ppl.",
+    "frame_id": 28
+   },
+   {
+    "caption": "Silver Toyota Corolla parked; no movement.",
+    "frame_id": 36
+   },
+   {
+    "caption": "White Isuzu box truck (FreshCo logo) entering main gate.",
+    "frame_id": 37
+   },
+   {
+    "caption": "White Isuzu box truck reversing into loading bay; woman hi\u2011vis vest guiding.",
+    "frame_id": 40
+   },
+   {
+    "caption": "Silver Toyota Corolla parked; no movement.",
+    "frame_id": 46
+   },
+   {
+    "caption": "White box truck at loading bay; woman hi\u2011vis vest unloading pallets.",
+    "frame_id": 49
+   },
+   {
+    "caption": "Silver Toyota Corolla parked; lot quiet, no ppl.",
+    "frame_id": 55
+   },
+   {
+    "caption": "White Isuzu box truck exiting main gate.",
+    "frame_id": 61
+   },
+   {
+    "caption": "Silver Toyota Corolla parked; lot quiet, no ppl.",
+    "frame_id": 64
+   },
+   {
+    "caption": "Silver Toyota Corolla parked; no movement.",
+    "frame_id": 67
+   },
+   {
+    "caption": "Blue Ford F150 entering main gate; plate ~KA05.",
+    "frame_id": 68
+   },
+   {
+    "caption": "Blue Ford F150 parked by garage; man grey hoodie exiting driver side.",
+    "frame_id": 71
+   },
+   {
+    "caption": "Man grey hoodie at office entrance speaking to woman hi\u2011vis vest.",
+    "frame_id": 73
+   },
+   {
+    "caption": "Silver Toyota Corolla parked; no movement.",
+    "frame_id": 78
+   },
+   {
+    "caption": "Silver Toyota Corolla parked; no movement.",
+    "frame_id": 86
+   },
+   {
+    "caption": "Silver Toyota Corolla parked; lot quiet, no ppl.",
+    "frame_id": 94
+   },
+   {
+    "caption": "Man grey hoodie re\u2011entering blue Ford F150 by garage.",
+    "frame_id": 97
+   },
+   {
+    "caption": "Blue Ford F150 exiting main gate.",
+    "frame_id": 99
+   },
+   {
+    "caption": "Courier brown uniform at main gate holding parcel.",
+    "frame_id": 106
+   },
+   {
+    "caption": "Courier brown uniform passing parcel to woman hi\u2011vis vest at main gate.",
+    "frame_id": 107
+   },
+   {
+    "caption": "Silver Toyota Corolla parked; no movement.",
+    "frame_id": 108
+   },
+   {
+    "caption": "Courier brown uniform walking away from main gate along road.",
+    "frame_id": 109
+   },
+   {
+    "caption": "Silver Toyota Corolla parked; lot quiet, no ppl.",
+    "frame_id": 115
+   },
+   {
+    "caption": "Silver Toyota Corolla parked; no movement.",
+    "frame_id": 123
+   },
+   {
+    "caption": "Stray dog crossing parking lot.",
+    "frame_id": 126
+   },
+   {
+    "caption": "Silver Toyota Corolla parked; lot quiet, no ppl.",
+    "frame_id": 132
+   }
+  ]
+ },
+ "ee8cd242414de2f31f805e5d": {
+  "captions": [
+   {
+    "caption": "A silver Toyota Corolla with license plate MH12AB1234 drives into the depot via the main gate.",
+    "frame_id": 22
+   },
+   {
+    "caption": "The same silver Corolla is parked in the lot while a woman wearing a high-visibility vest walks toward the office.",
+    "frame_id": 24
+   },
+   {
+    "caption": "The woman in the hi-vis vest is seen unlocking the office door.",
+    "frame_id": 26
+   },
+   {
+    "caption": "The silver Corolla remains parked in the empty parking area, with no people visible.",
+    "frame_id": 28
+   },
+   {
+    "caption": "The parked silver Corolla shows no movement.",
+    "frame_id": 36
+   },
+   {
+    "caption": "A white Isuzu box truck bearing a FreshCo logo enters the main gate.",
+    "frame_id": 37
+   },
+   {
+    "caption": "The white Isuzu box truck backs into the loading bay as a woman in a hi-vis vest directs it.",
+    "frame_id": 40
+   },
+   {
+    "caption": "The silver Corolla stays parked in the lot, unmoving.",
+    "frame_id": 46
+   },
+   {
+    "caption": "A white box truck is positioned at the loading bay while a woman in a hi-vis vest unloads pallets.",
+    "frame_id": 49
+   },
+   {
+    "caption": "The silver Corolla is parked quietly in the lot, no people in sight.",
+    "frame_id": 55
+   },
+   {
+    "caption": "The white Isuzu box truck exits the depot through the main gate.",
+    "frame_id": 61
+   },
+   {
+    "caption": "The silver Corolla remains parked in the quiet lot, no activity.",
+    "frame_id": 64
+   },
+   {
+    "caption": "The silver Corolla is stationary in the parking area.",
+    "frame_id": 67
+   },
+   {
+    "caption": "A blue Ford F-150 pickup approaches the main gate; its license plate shows partial characters KA05.",
+    "frame_id": 68
+   },
+   {
+    "caption": "The blue Ford F-150 is parked beside the garage as a man in a grey hoodie steps out of the driver side.",
+    "frame_id": 71
+   },
+   {
+    "caption": "The man in the grey hoodie stands at the office entrance conversing with a woman in a hi-vis vest.",
+    "frame_id": 73
+   },
+   {
+    "caption": "The silver Corolla sits parked in the lot, unmoving.",
+    "frame_id": 78
+   },
+   {
+    "caption": "The silver Corolla continues to be parked without movement.",
+    "frame_id": 86
+   },
+   {
+    "caption": "The silver Corolla is parked in the quiet lot, no people visible.",
+    "frame_id": 94
+   },
+   {
+    "caption": "The man in the grey hoodie returns to the blue Ford F-150 parked near the garage.",
+    "frame_id": 97
+   },
+   {
+    "caption": "The blue Ford F-150 pickup drives out through the main gate.",
+    "frame_id": 99
+   },
+   {
+    "caption": "A courier dressed in a brown uniform stands at the main gate holding a parcel.",
+    "frame_id": 106
+   },
+   {
+    "caption": "The brown-uniformed courier hands a parcel to a woman in a hi-vis vest at the main gate.",
+    "frame_id": 107
+   },
+   {
+    "caption": "The silver Corolla remains parked in the lot, unmoving.",
+    "frame_id": 108
+   },
+   {
+    "caption": "The brown-uniformed courier walks away from the main gate along the road.",
+    "frame_id": 109
+   },
+   {
+    "caption": "The silver Corolla is parked quietly in the lot, no one visible.",
+    "frame_id": 115
+   },
+   {
+    "caption": "The silver Corolla stays parked with no movement.",
+    "frame_id": 123
+   },
+   {
+    "caption": "A stray dog crosses the parking lot.",
+    "frame_id": 126
+   },
+   {
+    "caption": "The silver Corolla is parked in the quiet lot, no people visible.",
+    "frame_id": 132
+   }
+  ]
  },
  "f3ba12d16c73c9f665b9a919": {
   "headline": "Blue Ford F150 (V-03) entered Main Gate at 23:38 with headlights off",

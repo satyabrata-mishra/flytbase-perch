@@ -23,7 +23,7 @@ Rules in plain English: an operator sentence → LLM draft → strict validator 
 ```powershell
 cd backend
 python -m venv .venv; .venv\Scripts\pip install -r requirements.txt
-.venv\Scripts\python -m pytest -q          # 51 tests
+.venv\Scripts\python -m pytest -q          # 61 tests
 cd ..; sh build_frontend.sh                 # builds the dashboard into backend/static
 backend\.venv\Scripts\python -m uvicorn perch.api:app --app-dir backend --port 8000
 ```
@@ -50,6 +50,7 @@ free plan; set `ANTHROPIC_API_KEY` in the dashboard.
 | `backend/perch/store.py` | SQLite + FTS5 frame index |
 | `backend/perch/agent.py` | Q&A agent: LLM with 6 index tools (incl. incidents), answers cite frames `[F123]` |
 | `backend/perch/evaluate.py` | scores perception, identity and alerts against ground truth |
+| `backend/scripts/robustness.py` | re-scores the mission on reworded captions (`data/robustness/`) |
 | `backend/scripts/` | mission and history generators (scripted storyline + ground truth) |
 | `frontend/` | Next.js dashboard |
 | `docs/PROCESS.md` | prompts, decisions and what changed after testing |

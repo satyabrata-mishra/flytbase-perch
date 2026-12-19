@@ -1,0 +1,292 @@
+{
+ "original": {
+  "strict": {
+   "perception_precision": 1.0,
+   "perception_recall": 1.0,
+   "identity_accuracy": 1.0,
+   "split": {},
+   "merged": {},
+   "alert_precision": 1.0,
+   "alert_recall": 1.0,
+   "raised": 11,
+   "expected": 10,
+   "missed": [],
+   "false_alarms": []
+  }
+ },
+ "reworded_v1": {
+  "frames_reworded": 57,
+  "about": "Robustness set v1: every frame that contains an object, re-captioned in different words. Same timestamps, zones and ground truth as mission_day1.jsonl. Written to avoid the parser's own phrasing (synonyms, US spelling, word order, partial descriptions), the way a different captioning model might describe the same scene. Patrol frames with no objects are unchanged.",
+  "strict": {
+   "perception_precision": 0.69,
+   "perception_recall": 0.731,
+   "identity_accuracy": 1.0,
+   "split": {},
+   "merged": {},
+   "alert_precision": 0.476,
+   "alert_recall": 0.8,
+   "raised": 21,
+   "expected": 10,
+   "missed": [
+    {
+     "rule": "repeat_vehicle",
+     "start": "23:38",
+     "end": "23:41",
+     "gt": "f150"
+    },
+    {
+     "rule": "person_after_hours",
+     "start": "00:01",
+     "end": "00:02",
+     "gt": "loiterer"
+    }
+   ],
+   "false_alarms": [
+    {
+     "ts": "2026-12-17T09:12:00",
+     "rule": "new_vehicle",
+     "severity": "low",
+     "correct": false
+    },
+    {
+     "ts": "2026-12-17T09:30:00",
+     "rule": "new_vehicle",
+     "severity": "low",
+     "correct": false
+    },
+    {
+     "ts": "2026-12-17T09:36:00",
+     "rule": "new_vehicle",
+     "severity": "low",
+     "correct": false
+    },
+    {
+     "ts": "2026-12-17T10:20:00",
+     "rule": "new_vehicle",
+     "severity": "low",
+     "correct": false
+    },
+    {
+     "ts": "2026-12-17T13:48:00",
+     "rule": "new_vehicle",
+     "severity": "low",
+     "correct": false
+    },
+    {
+     "ts": "2026-12-17T14:04:00",
+     "rule": "new_vehicle",
+     "severity": "low",
+     "correct": false
+    },
+    {
+     "ts": "2026-12-17T14:44:00",
+     "rule": "new_vehicle",
+     "severity": "low",
+     "correct": false
+    },
+    {
+     "ts": "2026-12-17T19:24:00",
+     "rule": "fire_or_smoke",
+     "severity": "critical",
+     "correct": false
+    },
+    {
+     "ts": "2026-12-17T23:52:00",
+     "rule": "person_after_hours",
+     "severity": "high",
+     "correct": false
+    },
+    {
+     "ts": "2026-12-18T00:03:00",
+     "rule": "person_after_hours",
+     "severity": "high",
+     "correct": false
+    },
+    {
+     "ts": "2026-12-18T00:10:00",
+     "rule": "person_after_hours",
+     "severity": "high",
+     "correct": false
+    }
+   ]
+  },
+  "lenient": {
+   "perception_precision": 0.901,
+   "perception_recall": 0.955,
+   "identity_accuracy": 0.545,
+   "split": {
+    "staff_hivis": [
+     "P-01",
+     "P-02",
+     "P-03",
+     "P-04",
+     "P-07"
+    ],
+    "freshco": [
+     "V-02",
+     "V-03",
+     "V-05"
+    ],
+    "hoodie_man": [
+     "P-05",
+     "P-06",
+     "P-08",
+     "P-13",
+     "P-14",
+     "P-15"
+    ],
+    "courier": [
+     "P-09",
+     "P-10",
+     "P-11"
+    ],
+    "loiterer": [
+     "P-16",
+     "P-17"
+    ]
+   },
+   "merged": {},
+   "alert_precision": 0.476,
+   "alert_recall": 0.8,
+   "raised": 21,
+   "expected": 10,
+   "missed": [
+    {
+     "rule": "repeat_vehicle",
+     "start": "23:38",
+     "end": "23:41",
+     "gt": "f150"
+    },
+    {
+     "rule": "person_after_hours",
+     "start": "00:01",
+     "end": "00:02",
+     "gt": "loiterer"
+    }
+   ],
+   "false_alarms": [
+    {
+     "ts": "2026-12-17T09:12:00",
+     "rule": "new_vehicle",
+     "severity": "low",
+     "correct": false
+    },
+    {
+     "ts": "2026-12-17T09:30:00",
+     "rule": "new_vehicle",
+     "severity": "low",
+     "correct": false
+    },
+    {
+     "ts": "2026-12-17T09:36:00",
+     "rule": "new_vehicle",
+     "severity": "low",
+     "correct": false
+    },
+    {
+     "ts": "2026-12-17T10:20:00",
+     "rule": "new_vehicle",
+     "severity": "low",
+     "correct": false
+    },
+    {
+     "ts": "2026-12-17T13:48:00",
+     "rule": "new_vehicle",
+     "severity": "low",
+     "correct": false
+    },
+    {
+     "ts": "2026-12-17T14:04:00",
+     "rule": "new_vehicle",
+     "severity": "low",
+     "correct": false
+    },
+    {
+     "ts": "2026-12-17T14:44:00",
+     "rule": "new_vehicle",
+     "severity": "low",
+     "correct": false
+    },
+    {
+     "ts": "2026-12-17T19:24:00",
+     "rule": "fire_or_smoke",
+     "severity": "critical",
+     "correct": false
+    },
+    {
+     "ts": "2026-12-17T23:52:00",
+     "rule": "person_after_hours",
+     "severity": "high",
+     "correct": false
+    },
+    {
+     "ts": "2026-12-18T00:03:00",
+     "rule": "person_after_hours",
+     "severity": "high",
+     "correct": false
+    },
+    {
+     "ts": "2026-12-18T00:10:00",
+     "rule": "person_after_hours",
+     "severity": "high",
+     "correct": false
+    }
+   ]
+  },
+  "object_misses": [
+   {
+    "frame_id": 55,
+    "spurious": "vehicle",
+    "caption": "Car park: silver Toyota Corolla, no one nearby."
+   },
+   {
+    "frame_id": 86,
+    "spurious": "vehicle",
+    "caption": "Silver Toyota sedan, car park, no movement."
+   },
+   {
+    "frame_id": 132,
+    "spurious": "vehicle",
+    "caption": "Car park quiet apart from the silver Corolla."
+   },
+   {
+    "frame_id": 148,
+    "spurious": "vehicle",
+    "caption": "Silver Corolla parked, car park otherwise empty."
+   },
+   {
+    "frame_id": 156,
+    "missing": "vehicle",
+    "gt": "corolla",
+    "caption": "Silver Toyota in the car park, nothing else."
+   },
+   {
+    "frame_id": 188,
+    "spurious": "vehicle",
+    "caption": "Car park: the silver Corolla, no people."
+   },
+   {
+    "frame_id": 226,
+    "spurious": "hazard",
+    "caption": "Smoke getting heavier at the dumpster near the warehouse entrance; small flames now visible."
+   },
+   {
+    "frame_id": 234,
+    "spurious": "hazard",
+    "caption": "Dumpster fire out. Guard in black uniform waiting nearby, no smoke left."
+   },
+   {
+    "frame_id": 279,
+    "missing": "person",
+    "gt": "loiterer",
+    "caption": "Someone in a dark jacket standing outside the front gate."
+   },
+   {
+    "frame_id": 283,
+    "missing": "person",
+    "gt": "loiterer",
+    "caption": "Figure in a dark jacket pacing along the front gate."
+   }
+  ]
+ }
+}

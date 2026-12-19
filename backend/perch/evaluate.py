@@ -20,18 +20,29 @@ def _key(cls: str, attrs: dict) -> tuple:
     return (cls, *[attrs.get(k) for k in KEY_ATTRS.get(cls, ())])
 
 
-def evaluate(store: Store, frames: list[dict], expected: list[dict] | None = None) -> dict:
+def _words(cls: str, attrs: dict) -> set:
+    return {w for k in KEY_ATTRS.get(cls, ()) for w in str(attrs.get(k) or "").lower().replace("-", " ").split()}
+
+
+def evaluate(store: Store, frames: list[dict], expected: list[dict] | None = None, lenient: bool = False) -> dict:
+    """lenient=False: class AND identifying attributes must equal the ground truth (the default score).
+    lenient=True: the right class counts as found; attributes only pick the best match within a frame
+    (used for reworded captions, where 'gray hoodie' vs 'grey hoodie' is wording, not a missed object)."""
     expected = expected if expected is not None else json.loads((DATA / "expected_alerts.json").read_text())
     tp = fp = fn = 0
     gt_to_entities: dict[str, set] = defaultdict(set)
     entity_to_gt: dict[str, set] = defaultdict(set)
     for fr in frames:
         dets = store.detections(frame_id=fr["frame_id"])
-        pred = [(_key(d["cls"], d), d["entity_id"]) for d in dets]
-        truth = [(_key(t["cls"], t), t.get("gt")) for t in fr.get("truth", [])]
+        pred = [(_key(d["cls"], d), d["entity_id"], _words(d["cls"], d)) for d in dets]
+        truth = [(_key(t["cls"], t), t.get("gt"), _words(t["cls"], t)) for t in fr.get("truth", [])]
         unmatched = list(pred)
-        for tk, gt in truth:
-            m = next((p for p in unmatched if p[0] == tk), None)
+        for tk, gt, tw in truth:
+            if lenient:
+                same = [p for p in unmatched if p[0][0] == tk[0]]
+                m = max(same, key=lambda p: len(p[2] & tw), default=None)
+            else:
+                m = next((p for p in unmatched if p[0] == tk), None)
             if m:
                 tp += 1
                 unmatched.remove(m)

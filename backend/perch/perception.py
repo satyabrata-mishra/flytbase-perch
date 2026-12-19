@@ -16,7 +16,24 @@ MODELS = {"f150": ("ford", "pickup"), "f-150": ("ford", "pickup"), "corolla": ("
           "innova": ("toyota", "car"), "bolero": ("mahindra", "pickup")}
 TYPES = {"pickup": "pickup", "box_truck": "box_truck", "truck": "truck", "car": "car", "sedan": "car",
          "van": "van", "suv": "suv", "motorcycle": "motorcycle", "bike": "motorcycle", "lorry": "truck"}
-PERSON_WORDS = r"(?:security guard|guard|woman|man|person|courier|worker|individual|intruder)"
+PERSON_WORDS = (r"(?:security guard|guard|woman|man|person|courier|worker|individual|intruder|someone|somebody"
+                r"|figure|guy|lady)")
+# Attire ends at the garment noun: "man in a grey hoodie climbs out" -> "grey hoodie", not "grey hoodie climbs".
+GARMENTS = {"vest", "jacket", "hoodie", "uniform", "coat", "shirt", "t-shirt", "top", "overalls", "sweatshirt",
+            "raincoat", "suit", "cap", "helmet", "dress", "kurta", "saree", "tracksuit", "windbreaker", "balaclava",
+            "mask", "hood", "beanie", "sweater", "jumper", "apron", "scarf", "turban", "overall", "fleece", "parka"}
+# Same place, other words. Normalised before parsing so "car park" is never read as a car.
+SYNONYMS = [
+    (r"\bcar ?park\b|\bparking (?:area|space|yard)\b", "parking lot"),
+    (r"\b(?:front|entrance|entry|main) (?:gate|entrance)\b", "main gate"),
+    (r"\bloading (?:dock|area|zone)\b", "loading bay"),
+    (r"\bwarehouse (?:entrance|entry|doors?|shutter)\b", "warehouse door"),
+    (r"\bhigh[- ]?vis(?:ibility)?\b|\breflective\b(?! hi-vis)", "hi-vis"),
+    (r"\bhi-vis (?:hi-vis )?(?:vest|jacket|top|coat|shirt)\b", "hi-vis vest"),
+    (r"\bhi-vis\b(?! vest)", "hi-vis vest"),   # "a woman in hi-vis" names the same garment
+    (r"\bhooded (?:sweatshirt|top|jacket)\b", "hoodie"),
+    (r"\b(?:delivery )?lorry\b", "truck"),
+]
 ANIMALS = {"dog", "fox", "deer", "cat", "cow", "goat", "monkey"}
 ZONE_ALIASES = {
     "main gate": "main_gate", "gate": "main_gate", "parking lot": "parking", "parking": "parking",
@@ -28,9 +45,10 @@ STOP = {"at", "by", "near", "on", "beside", "next", "to", "from", "and", "with",
         "holding", "talking", "into", "inside", "outside", "towards", "toward", "along", "who", "that"}
 ACTIONS = [  # ordered: first match wins
     ("tampering", r"trying the handle|forcing|prying|breaking|cutting"),
-    ("climbing", r"climb"),
-    ("entering", r"\benter|pulls? in|pulling in|arriv|getting back into|driving in"),
-    ("leaving", r"\bleav|exit|depart|walking away|driving off|drove off"),
+    ("climbing", r"climb(?:s|ing|ed)?\b(?! (?:out|into|in|back|down|aboard|inside))|scal(?:e|es|ing) the"),
+    ("entering", r"\benter|(?:pulls?|pulling|rolls?|rolling|drives?|driving|comes?|coming|turns?|turning) in\b|arriv"
+                 r"|getting back into|gets back into"),
+    ("leaving", r"\bleav|exit|depart|walk(?:s|ing)? (?:away|off)|(?:drives?|driving|drove|pulls?|heads?) (?:off|out|away)"),
     ("parked", r"parked|idle|engine off|reversing into"),
     ("working", r"unload|extinguisher|guiding|patrolling|unlocking"),
     ("walking", r"walk|pacing|crossing|moving|stepping"),
@@ -85,7 +103,15 @@ class Detection:
 
 def _norm(text: str) -> str:
     s = " " + text.lower() + " "
-    s = s.replace("gray", "grey").replace("hi vis", "hi-vis").replace("high-vis", "hi-vis")
+    s = re.sub(r"[\u2010-\u2015\u2212]", "-", s)          # unicode hyphens/dashes: "F‑150"
+    # "brown-uniformed courier" -> "courier in brown uniform"
+    s = re.sub(rf"\b([a-z]+(?: [a-z]+)?)[- ](uniformed|hooded|jacketed|coated|vested)\s+({PERSON_WORDS})\b",
+               lambda m: f"{m.group(3)} in {m.group(1)} " + {"uniformed": "uniform", "hooded": "hoodie",
+               "jacketed": "jacket", "coated": "coat", "vested": "vest"}[m.group(2)], s)
+    s = s.replace("gray", "grey").replace("hi vis", "hi-vis")
+    for pat, rep in SYNONYMS:
+        s = re.sub(pat, rep, s)
+    s = re.sub(r"\breflective hi-vis\b", "hi-vis", s)
     s = re.sub(r"\bf[- ]?150\b", "f150", s)
     s = re.sub(r"\bpick-?up truck\b", "pickup", s)
     s = re.sub(r"\bbox truck\b", "box_truck", s)
@@ -123,6 +149,7 @@ def _vehicle_at(tokens: list[str], i: int) -> dict:
             v["type"] = TYPES[tokens[i + 1]]
     else:
         v["type"] = TYPES[tok]
+    skipped = False
     for j in range(i - 1, max(-1, i - 4), -1):  # scan back for make and colour
         w = tokens[j]
         if w in MAKES:
@@ -131,8 +158,12 @@ def _vehicle_at(tokens: list[str], i: int) -> dict:
             v["color"] = "grey" if w == "gray" else w
         elif w in MODELS:
             continue
-        elif w not in {"a", "the", "same", "light", "dark"}:
+        elif w in {"a", "the", "same", "light", "dark", "delivery"}:
+            continue
+        elif skipped or j == 0:
             break
+        else:  # one unknown word, e.g. a brand name: "white FreshCo box truck"
+            skipped = True
     return v
 
 
@@ -145,19 +176,23 @@ def parse_description(description: str, camera_zone: str | None = None) -> list[
             continue
         low = _norm(clause)
         zone = _zone_in(low) or camera_zone
-        negated = bool(re.search(r"\bno (?:smoke|fire|flames)\b|extinguished", low))
+        negated = bool(re.search(r"\bno (?:more )?(?:smoke|fire|flames)\b|extinguished|\bfire (?:is )?out\b|put out", low))
 
         # ---- people -------------------------------------------------------
         mentions = []  # (start, end, kind, payload) in clause order
         # attire capture is capped at 3 words so a second person later in the clause is still found
-        for m in re.finditer(rf"\b{PERSON_WORDS}\b(?:\s+in\s+(?:an?\s+|the\s+)?((?:[a-z\-]+\s?){{1,3}}))?", low):
+        for m in re.finditer(rf"\b{PERSON_WORDS}\b(?:\s+(?:in|wearing|dressed in|clad in)\s+(?:an?\s+|the\s+)?((?:[a-z\-]+\s?){{1,4}}))?", low):
             attire, end = None, m.end() if not m.group(1) else m.start(1)
             if m.group(1):
-                words = []
-                for w in m.group(1).split():
-                    if w in STOP or w.endswith("ing") or len(words) >= 3:
-                        break
-                    words.append(w)
+                words, cand = [], m.group(1).split()
+                g = next((k for k, w in enumerate(cand[:4]) if w in GARMENTS), None)
+                if g is not None:  # stop at the garment noun
+                    words = cand[:g + 1]
+                else:  # no garment named: keep only colours ("guard in black stands" -> "black")
+                    for w in cand:
+                        if w not in COLORS or len(words) >= 2:
+                            break
+                        words.append(w)
                 attire = " ".join(words) or None
                 end = m.start(1) + len(" ".join(words))
             head = "guard" if m.group(0).startswith("security") else m.group(0).split()[0]
@@ -167,7 +202,15 @@ def parse_description(description: str, camera_zone: str | None = None) -> list[
         words = [w for w, *_ in toks]
         skip = set()
         for i, (tok, s, e) in enumerate(toks):
-            if i in skip or not (tok in MODELS or tok in TYPES):
+            make_only = (tok in MAKES and (i + 1 >= len(words) or (words[i + 1] not in MODELS and words[i + 1] not in TYPES))
+                         and (i == 0 or words[i - 1] not in MAKES))
+            if i in skip or not (tok in MODELS or tok in TYPES or make_only):
+                continue
+            if make_only:
+                v = {"make": MAKES[tok]}
+                if i > 0 and words[i - 1] in COLORS:
+                    v["color"] = "grey" if words[i - 1] == "gray" else words[i - 1]
+                mentions.append((toks[i - 1][1] if "color" in v else s, e, "vehicle", v))
                 continue
             v = _vehicle_at(words, i)
             if tok in MODELS and i + 1 < len(words) and words[i + 1] in TYPES:
@@ -212,4 +255,6 @@ def parse_description(description: str, camera_zone: str | None = None) -> list[
                 out.append(Detection("hazard", type="fire", zone=zone, text=clause))
             elif re.search(r"\bsmoke\b", low):
                 out.append(Detection("hazard", type="smoke", zone=zone, text=clause))
+    if any(d.cls == "hazard" and d.type == "fire" for d in out):  # "smoke ...; flames visible" is one fire
+        out = [d for d in out if not (d.cls == "hazard" and d.type == "smoke")]
     return out

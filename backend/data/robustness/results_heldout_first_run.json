@@ -1,0 +1,161 @@
+{
+ "original": {
+  "strict": {
+   "perception_precision": 1.0,
+   "perception_recall": 1.0,
+   "identity_accuracy": 1.0,
+   "split": {},
+   "merged": {},
+   "alert_precision": 1.0,
+   "alert_recall": 1.0,
+   "raised": 11,
+   "expected": 10,
+   "missed": [],
+   "false_alarms": []
+  }
+ },
+ "reworded_v1": {
+  "frames_reworded": 57,
+  "about": "Robustness set v1: every frame that contains an object, re-captioned in different words. Same timestamps, zones and ground truth as mission_day1.jsonl. Written to avoid the parser's own phrasing (synonyms, US spelling, word order, partial descriptions), the way a different captioning model might describe the same scene. Patrol frames with no objects are unchanged.",
+  "strict": {
+   "perception_precision": 0.97,
+   "perception_recall": 0.97,
+   "identity_accuracy": 1.0,
+   "split": {},
+   "merged": {},
+   "alert_precision": 1.0,
+   "alert_recall": 1.0,
+   "raised": 11,
+   "expected": 10,
+   "missed": [],
+   "false_alarms": []
+  },
+  "lenient": {
+   "perception_precision": 1.0,
+   "perception_recall": 1.0,
+   "identity_accuracy": 1.0,
+   "split": {},
+   "merged": {},
+   "alert_precision": 1.0,
+   "alert_recall": 1.0,
+   "raised": 11,
+   "expected": 10,
+   "missed": [],
+   "false_alarms": []
+  },
+  "object_misses": []
+ },
+ "heldout_gpt-oss-120b": {
+  "frames_reworded": 57,
+  "about": "Held-out robustness set: re-captioned by gpt-oss-120b via Groq, which never saw the parser's vocabulary. Not used for tuning.",
+  "strict": {
+   "perception_precision": 0.794,
+   "perception_recall": 0.806,
+   "identity_accuracy": 1.0,
+   "split": {},
+   "merged": {},
+   "alert_precision": 0.8,
+   "alert_recall": 0.9,
+   "raised": 15,
+   "expected": 10,
+   "missed": [
+    {
+     "rule": "repeat_vehicle",
+     "start": "23:38",
+     "end": "23:41",
+     "gt": "f150"
+    }
+   ],
+   "false_alarms": [
+    {
+     "ts": "2026-12-17T23:49:00",
+     "rule": "person_after_hours",
+     "severity": "high",
+     "correct": false
+    },
+    {
+     "ts": "2026-12-18T00:03:00",
+     "rule": "person_after_hours",
+     "severity": "high",
+     "correct": false
+    },
+    {
+     "ts": "2026-12-18T00:10:00",
+     "rule": "person_after_hours",
+     "severity": "high",
+     "correct": false
+    }
+   ]
+  },
+  "lenient": {
+   "perception_precision": 0.985,
+   "perception_recall": 1.0,
+   "identity_accuracy": 0.545,
+   "split": {
+    "staff_hivis": [
+     "P-01",
+     "P-06"
+    ],
+    "hoodie_man": [
+     "P-02",
+     "P-10"
+    ],
+    "courier": [
+     "P-03",
+     "P-04",
+     "P-05"
+    ],
+    "guard": [
+     "P-07",
+     "P-08",
+     "P-09"
+    ],
+    "loiterer": [
+     "P-11",
+     "P-12",
+     "P-13"
+    ]
+   },
+   "merged": {},
+   "alert_precision": 0.8,
+   "alert_recall": 0.9,
+   "raised": 15,
+   "expected": 10,
+   "missed": [
+    {
+     "rule": "repeat_vehicle",
+     "start": "23:38",
+     "end": "23:41",
+     "gt": "f150"
+    }
+   ],
+   "false_alarms": [
+    {
+     "ts": "2026-12-17T23:49:00",
+     "rule": "person_after_hours",
+     "severity": "high",
+     "correct": false
+    },
+    {
+     "ts": "2026-12-18T00:03:00",
+     "rule": "person_after_hours",
+     "severity": "high",
+     "correct": false
+    },
+    {
+     "ts": "2026-12-18T00:10:00",
+     "rule": "person_after_hours",
+     "severity": "high",
+     "correct": false
+    }
+   ]
+  },
+  "object_misses": [
+   {
+    "frame_id": 256,
+    "spurious": "vehicle",
+    "caption": "A blue Ford F\u2011150 pickup enters the depot through the main gate with its headlights off."
+   }
+  ]
+ }
+}

@@ -89,6 +89,12 @@ export interface RuleDraft {
   rule?: RuleDef; readback?: string[]; yaml?: string; test?: RuleTest;
 }
 
+export interface RobustScore {
+  perception_precision: number; perception_recall: number; identity_accuracy: number;
+  alert_precision: number; alert_recall: number; raised: number; expected: number;
+}
+export interface RobustSet { id: string; label: string; author: string; role: string; after: RobustScore; before: RobustScore | null }
+
 export interface RuleList { builtin: RuleDef[]; custom: RuleDef[] }
 
 export interface AskResult { answer: string; frames: number[]; trace: { tool: string; input?: unknown }[]; source: string; cached?: boolean }
@@ -116,6 +122,7 @@ export const api = {
   entities: () => get<Entity[]>("/api/entities"),
   incidents: () => get<Incident[]>("/api/incidents"),
   rules: () => get<RuleList>("/api/rules"),
+  robustness: () => get<RobustSet[]>("/api/robustness"),
   draftRule: (text: string) => send<RuleDraft>("/api/rules/draft", "POST", { text }),
   activateRule: (rule: RuleDef) => send<RuleList>("/api/rules/activate", "POST", { rule }),
   deleteRule: (id: string) => send<RuleList>(`/api/rules/${id}`, "DELETE"),

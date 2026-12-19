@@ -84,9 +84,38 @@ or the substation" dropped the substation, with the model claiming OR was imposs
 (the prompt never said list values are alternatives); fixed in the prompt, and the validator would have caught
 neither, which is why the read-back and the test run are shown to the operator.
 
+### Robustness test: does it survive other wording?
+The 100% scores were on captions written together with the parser, so they prove little. I re-captioned the
+57 frames that contain objects (same timestamps, zones, ground truth) and re-scored with the AI layer off.
+
+| Caption set | Role | Objects found | Identity | Alert precision | Alert recall |
+|---|---|---|---|---|---|
+| Original scripted | baseline | 100% | 100% | 100% | 100% |
+| Reworded by hand | dev set: fixed on it | 96% → 100% | 55% → 100% | 48% → 100% | 80% → 100% |
+| gpt-oss, natural style | held-out, then fixed on it | 100% → 100% | 55% → 91% | 80% → 100% | 90% → 100% |
+| gpt-oss, terse operator log | **held-out, never tuned on** | **100%** | **64%** | **92%** | **100%** |
+
+(Objects found = class-level recall; identity = each real object maps to exactly one id.)
+
+What broke: "car park" parsed as a car (7 false "new vehicle" alerts); unknown synonyms ("gray", "high-visibility",
+"lorry", "someone", "front gate", "loading dock") split one person into up to six ids; "fire out, no smoke left"
+still raised a critical fire alarm; "climbs out of the driver's seat" fired the climbing rule; a Unicode
+non-breaking hyphen in "F‑150" split the pickup and hid the repeat-entry alert.
+
+Fixes were generic (synonym normalisation before parsing, attire ends at the garment noun, pre-modifier attire
+"brown-uniformed courier", fire supersedes smoke within a frame, narrower climbing), and a regression in the
+existing tests ("climbing the main gate" stopped counting) was caught and fixed.
+
+Deliberately not fixed: "guard in black" is not merged with "guard in black uniform". Looser attire matching
+would let a stranger in black inherit the guard's allowlist status. Still open on the terse set: shorthand
+"Man grey hoodie" (no "in") splits identities. Alerts are robust anyway (no misses, one duplicate) because rules
+key on class, zone and time; identity is the weak point. Next step: an LLM extractor as a fallback when the parser
+sees a person with no attire.
+
 ## 4. Honest caveats
-- Captions are scripted, so the 100% scores are **in-distribution**. Next: paraphrase the captions with an LLM and
-  measure how the deterministic parser degrades against an LLM extractor.
+- The headline 100% scores are on scripted captions (in-distribution). On a held-out caption set written by another
+  model the core still finds every object and raises every expected alert, but identity drops to 64% (see the
+  robustness section). The reworded sets have one author each; a real VLM over real footage would be the true test.
 - Identity from captions relies on attire/colour; two people in identical clothing would merge.
 
 ## 5. Prompt log

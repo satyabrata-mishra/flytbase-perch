@@ -1,0 +1,155 @@
+{
+ "original": {
+  "strict": {
+   "perception_precision": 1.0,
+   "perception_recall": 1.0,
+   "identity_accuracy": 1.0,
+   "split": {},
+   "merged": {},
+   "alert_precision": 1.0,
+   "alert_recall": 1.0,
+   "raised": 11,
+   "expected": 10,
+   "missed": [],
+   "false_alarms": []
+  }
+ },
+ "reworded_v1": {
+  "frames_reworded": 57,
+  "about": "Robustness set v1: every frame that contains an object, re-captioned in different words. Same timestamps, zones and ground truth as mission_day1.jsonl. Written to avoid the parser's own phrasing (synonyms, US spelling, word order, partial descriptions), the way a different captioning model might describe the same scene. Patrol frames with no objects are unchanged.",
+  "strict": {
+   "perception_precision": 0.97,
+   "perception_recall": 0.97,
+   "identity_accuracy": 1.0,
+   "split": {},
+   "merged": {},
+   "alert_precision": 1.0,
+   "alert_recall": 1.0,
+   "raised": 11,
+   "expected": 10,
+   "missed": [],
+   "false_alarms": []
+  },
+  "lenient": {
+   "perception_precision": 1.0,
+   "perception_recall": 1.0,
+   "identity_accuracy": 1.0,
+   "split": {},
+   "merged": {},
+   "alert_precision": 1.0,
+   "alert_recall": 1.0,
+   "raised": 11,
+   "expected": 10,
+   "missed": [],
+   "false_alarms": []
+  },
+  "object_misses": []
+ },
+ "heldout_gpt-oss-120b": {
+  "frames_reworded": 57,
+  "about": "Held-out robustness set: re-captioned by gpt-oss-120b via Groq, which never saw the parser's vocabulary. Not used for tuning.",
+  "strict": {
+   "perception_precision": 0.985,
+   "perception_recall": 0.985,
+   "identity_accuracy": 1.0,
+   "split": {},
+   "merged": {},
+   "alert_precision": 1.0,
+   "alert_recall": 1.0,
+   "raised": 11,
+   "expected": 10,
+   "missed": [],
+   "false_alarms": []
+  },
+  "lenient": {
+   "perception_precision": 1.0,
+   "perception_recall": 1.0,
+   "identity_accuracy": 0.909,
+   "split": {
+    "guard": [
+     "P-04",
+     "P-05"
+    ]
+   },
+   "merged": {},
+   "alert_precision": 1.0,
+   "alert_recall": 1.0,
+   "raised": 11,
+   "expected": 10,
+   "missed": [],
+   "false_alarms": []
+  },
+  "object_misses": []
+ },
+ "heldout_gpt-oss-120b_terse": {
+  "frames_reworded": 57,
+  "about": "Held-out robustness set: re-captioned by gpt-oss-120b via Groq, which never saw the parser's vocabulary. Not used for tuning. Style: terse.",
+  "strict": {
+   "perception_precision": 0.776,
+   "perception_recall": 0.776,
+   "identity_accuracy": 1.0,
+   "split": {},
+   "merged": {},
+   "alert_precision": 0.917,
+   "alert_recall": 1.0,
+   "raised": 12,
+   "expected": 10,
+   "missed": [],
+   "false_alarms": [
+    {
+     "ts": "2026-12-17T23:52:00",
+     "rule": "person_after_hours",
+     "severity": "high",
+     "correct": false
+    }
+   ]
+  },
+  "lenient": {
+   "perception_precision": 1.0,
+   "perception_recall": 1.0,
+   "identity_accuracy": 0.636,
+   "split": {
+    "staff_hivis": [
+     "P-01",
+     "P-02",
+     "P-03",
+     "P-04",
+     "P-07",
+     "P-11",
+     "P-13"
+    ],
+    "hoodie_man": [
+     "P-05",
+     "P-06",
+     "P-08",
+     "P-16",
+     "P-17"
+    ],
+    "courier": [
+     "P-09",
+     "P-10",
+     "P-12"
+    ],
+    "guard": [
+     "P-14",
+     "P-15"
+    ]
+   },
+   "merged": {},
+   "alert_precision": 0.917,
+   "alert_recall": 1.0,
+   "raised": 12,
+   "expected": 10,
+   "missed": [],
+   "false_alarms": [
+    {
+     "ts": "2026-12-17T23:52:00",
+     "rule": "person_after_hours",
+     "severity": "high",
+     "correct": false
+    }
+   ]
+  },
+  "object_misses": []
+ }
+}
