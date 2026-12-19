@@ -1,0 +1,61 @@
+[
+  {
+    "rule": "new_vehicle",
+    "start": "10:02",
+    "end": "10:03",
+    "gt": "f150"
+  },
+  {
+    "rule": "fire_or_smoke",
+    "start": "19:14",
+    "end": "19:20",
+    "zone": "warehouse_door"
+  },
+  {
+    "rule": "repeat_vehicle",
+    "start": "23:38",
+    "end": "23:41",
+    "gt": "f150"
+  },
+  {
+    "rule": "vehicle_after_hours",
+    "start": "23:38",
+    "end": "23:41",
+    "gt": "f150"
+  },
+  {
+    "rule": "person_after_hours",
+    "start": "23:43",
+    "end": "23:47",
+    "gt": "hoodie_man"
+  },
+  {
+    "rule": "restricted_access_attempt",
+    "start": "23:46",
+    "end": "23:50",
+    "gt": "hoodie_man"
+  },
+  {
+    "rule": "vehicle_idle_after_hours",
+    "start": "23:48",
+    "end": "23:56",
+    "gt": "f150"
+  },
+  {
+    "rule": "person_after_hours",
+    "start": "00:01",
+    "end": "00:02",
+    "gt": "loiterer"
+  },
+  {
+    "rule": "loitering",
+    "start": "00:04",
+    "end": "00:08",
+    "gt": "loiterer"
+  },
+  {
+    "rule": "drone_low_battery",
+    "start": "13:30",
+    "end": "15:30"
+  }
+]

@@ -1,0 +1,133 @@
+# Alert rules. Deterministic: the LLM never decides IF an alert fires, only how to explain it.
+#
+# when:            all conditions must hold
+#   cls, type, zone, zone_kind, action   lists of allowed values
+#   cue_any        detection carries any of these behavioural cues
+#   after_hours / night / new_entity     booleans
+#   min_dwell_min, min_visits_24h, battery_below   numeric thresholds
+# suppress_if_known: a known entity inside its usual schedule is logged as "suppressed", not raised
+# scope:          what one cooldown covers: entity | zone | global
+#
+# First draft generated with Claude from the brief's examples; thresholds and the
+# known-entity suppression were then tuned by hand against the near-miss scenarios.
+rules:
+  - id: fire_or_smoke
+    name: Fire or smoke detected
+    category: safety
+    severity: critical
+    when: {cls: [hazard]}
+    scope: zone
+    cooldown_min: 3
+    message: "{subject} detected at {zone}"
+
+  - id: restricted_access_attempt
+    name: Access attempt at a secured entry
+    category: security
+    severity: critical
+    when: {cls: [person], zone: [warehouse_door, substation], after_hours: true}
+    suppress_if_known: true
+    scope: entity
+    cooldown_min: 15
+    message: "{subject} at {zone} after hours"
+
+  - id: perimeter_breach
+    name: Perimeter breach
+    category: security
+    severity: critical
+    when: {cls: [person], zone_kind: [perimeter]}
+    suppress_if_known: true
+    scope: entity
+    cooldown_min: 15
+    message: "{subject} at {zone}"
+
+  # Added after the Scenario lab showed "climbing over the main gate" only raised a generic
+  # after-hours alert: the breach rule was tied to the fence zone, not to the behaviour.
+  - id: climbing
+    name: Climbing a gate or fence
+    category: security
+    severity: critical
+    when: {cls: [person], action: [climbing]}
+    scope: entity
+    cooldown_min: 15
+    message: "{subject} climbing at {zone}"
+
+  - id: loitering
+    name: Loitering
+    category: security
+    severity: high
+    severity_if_night: critical
+    when: {cls: [person], zone_kind: [entry, perimeter, restricted], min_dwell_min: 4}
+    suppress_if_known: true
+    scope: entity
+    cooldown_min: 20
+    message: "{subject} loitering at {zone} for {dwell} min"
+
+  - id: person_after_hours
+    name: Person on site after hours
+    category: security
+    severity: high
+    when: {cls: [person], after_hours: true}
+    suppress_if_known: true
+    scope: entity
+    cooldown_min: 30
+    message: "{subject} at {zone} after hours"
+
+  - id: vehicle_after_hours
+    name: Vehicle on site after hours
+    category: security
+    severity: high
+    when: {cls: [vehicle], after_hours: true}
+    suppress_if_known: true
+    scope: entity
+    cooldown_min: 30
+    message: "{subject} at {zone} after hours"
+
+  # Cross-entity context: an unknown vehicle following another one through the gate.
+  - id: tailgating
+    name: Tailgating through the gate
+    category: security
+    severity: high
+    when: {cls: [vehicle], action: [entering], max_secs_after_other_entry: 90}
+    suppress_if_known: true
+    scope: entity
+    cooldown_min: 30
+    message: "{subject} followed another vehicle through {zone}"
+
+  - id: repeat_vehicle
+    name: Repeat vehicle entry
+    category: security
+    severity: medium
+    when: {cls: [vehicle], action: [entering], min_visits_24h: 2}
+    suppress_if_known: true
+    scope: entity
+    cooldown_min: 60
+    message: "{subject} entered {visits} times in 24 h"
+
+  - id: vehicle_idle_after_hours
+    name: Vehicle idling after hours
+    category: security
+    severity: high
+    when: {cls: [vehicle], action: [parked, present], after_hours: true, min_dwell_min: 8}
+    suppress_if_known: true
+    scope: entity
+    cooldown_min: 30
+    message: "{subject} parked at {zone} for {dwell} min after hours"
+
+  - id: new_vehicle
+    name: New vehicle on site
+    category: security
+    severity: low
+    when: {cls: [vehicle], new_entity: true, after_hours: false}
+    suppress_if_known: true
+    scope: entity
+    cooldown_min: 600
+    message: "First sighting of {subject} at {zone}"
+
+  - id: drone_low_battery
+    name: Drone low battery, returning to dock
+    category: safety
+    severity: medium
+    when: {battery_below: 25}
+    scope: global
+    cooldown_min: 60
+    message: "Drone battery {battery}%: returning to dock, coverage gap until recharged"

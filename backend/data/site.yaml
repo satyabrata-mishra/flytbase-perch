@@ -1,0 +1,43 @@
+# Site model for the monitored property (fictional).
+# Coordinates are local metres from the south-west corner; the origin maps to `origin` lat/lon.
+site:
+  name: Riverside Logistics Depot
+  timezone: Asia/Kolkata
+  origin: {lat: 18.56210, lon: 73.91470}
+  size: {w: 200, h: 140}
+  business_hours: {start: "07:00", end: "20:00"}
+  night_hours: {start: "22:00", end: "05:30"}
+
+zones:
+  - {id: main_gate,       name: Main Gate,        x: 100, y: 8,   w: 30, h: 16, kind: entry}
+  - {id: parking,         name: Parking Lot,      x: 20,  y: 30,  w: 60, h: 40, kind: open}
+  - {id: garage,          name: Garage,           x: 20,  y: 85,  w: 40, h: 30, kind: building}
+  - {id: office,          name: Office,           x: 140, y: 30,  w: 45, h: 30, kind: building}
+  - {id: loading_bay,     name: Loading Bay,      x: 85,  y: 75,  w: 50, h: 25, kind: open}
+  - {id: warehouse_door,  name: Warehouse Door,   x: 95,  y: 104, w: 30, h: 14, kind: entry}
+  - {id: substation,      name: Electrical Substation, x: 160, y: 100, w: 25, h: 25, kind: restricted}
+  - {id: north_fence,     name: North Perimeter Fence, x: 0, y: 126, w: 200, h: 12, kind: perimeter}
+  - {id: dock,            name: Drone Dock,       x: 70,  y: 108, w: 10, h: 10, kind: dock}
+
+# Known entities (the property's allowlist). The agent uses these to suppress routine activity.
+known_entities:
+  - id: K-COROLLA
+    label: Staff car (silver Toyota Corolla, MH12AB1234)
+    match: {cls: vehicle, color: silver, model: corolla}
+    schedule: {start: "07:00", end: "19:00"}
+  - id: K-FRESHCO
+    label: FreshCo delivery truck (white Isuzu box truck)
+    match: {cls: vehicle, color: white, type: box_truck}
+    schedule: {start: "08:30", end: "11:30"}
+  - id: K-STAFF-HIVIS
+    label: Warehouse staff (hi-vis vest)
+    match: {cls: person, attire: hi-vis vest}
+    schedule: {start: "07:00", end: "20:00"}
+  - id: K-GUARD
+    label: Night guard (black uniform)
+    match: {cls: person, attire: black uniform}
+    schedule: {start: "18:00", end: "07:00"}
+  - id: K-COURIER
+    label: Courier (brown uniform)
+    match: {cls: person, attire: brown uniform}
+    schedule: {start: "09:00", end: "18:00"}

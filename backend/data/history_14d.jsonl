@@ -1,0 +1,140 @@
+{"ts": "2026-12-03T07:43:00", "cls": "person", "attrs": {"attire": "hi-vis vest", "gender": "woman"}, "zone": "parking"}
+{"ts": "2026-12-03T07:55:00", "cls": "vehicle", "attrs": {"type": "car", "color": "silver", "make": "toyota", "model": "corolla", "plate": "MH12AB1234"}, "zone": "main_gate"}
+{"ts": "2026-12-03T09:15:00", "cls": "vehicle", "attrs": {"type": "box_truck", "color": "white", "make": "isuzu"}, "zone": "main_gate"}
+{"ts": "2026-12-03T09:29:00", "cls": "vehicle", "attrs": {"type": "box_truck", "color": "white", "make": "isuzu"}, "zone": "loading_bay"}
+{"ts": "2026-12-03T10:56:00", "cls": "person", "attrs": {"attire": "brown uniform", "gender": "courier"}, "zone": "main_gate"}
+{"ts": "2026-12-03T11:33:00", "cls": "person", "attrs": {"attire": "hi-vis vest", "gender": "woman"}, "zone": "loading_bay"}
+{"ts": "2026-12-03T12:55:00", "cls": "animal", "attrs": {"type": "dog"}, "zone": "parking"}
+{"ts": "2026-12-03T17:33:00", "cls": "vehicle", "attrs": {"type": "car", "color": "silver", "make": "toyota", "model": "corolla", "plate": "MH12AB1234"}, "zone": "main_gate"}
+{"ts": "2026-12-03T19:21:00", "cls": "person", "attrs": {"attire": "black uniform", "gender": "guard"}, "zone": "north_fence"}
+{"ts": "2026-12-03T22:28:00", "cls": "person", "attrs": {"attire": "black uniform", "gender": "guard"}, "zone": "north_fence"}
+{"ts": "2026-12-04T01:02:00", "cls": "person", "attrs": {"attire": "black uniform", "gender": "guard"}, "zone": "north_fence"}
+{"ts": "2026-12-04T04:13:00", "cls": "person", "attrs": {"attire": "black uniform", "gender": "guard"}, "zone": "warehouse_door"}
+{"ts": "2026-12-04T07:42:00", "cls": "vehicle", "attrs": {"type": "car", "color": "silver", "make": "toyota", "model": "corolla", "plate": "MH12AB1234"}, "zone": "main_gate"}
+{"ts": "2026-12-04T07:56:00", "cls": "person", "attrs": {"attire": "hi-vis vest", "gender": "woman"}, "zone": "parking"}
+{"ts": "2026-12-04T09:27:00", "cls": "vehicle", "attrs": {"type": "box_truck", "color": "white", "make": "isuzu"}, "zone": "loading_bay"}
+{"ts": "2026-12-04T09:35:00", "cls": "vehicle", "attrs": {"type": "box_truck", "color": "white", "make": "isuzu"}, "zone": "main_gate"}
+{"ts": "2026-12-04T12:47:00", "cls": "person", "attrs": {"attire": "hi-vis vest", "gender": "woman"}, "zone": "loading_bay"}
+{"ts": "2026-12-04T17:25:00", "cls": "vehicle", "attrs": {"type": "car", "color": "silver", "make": "toyota", "model": "corolla", "plate": "MH12AB1234"}, "zone": "main_gate"}
+{"ts": "2026-12-04T19:22:00", "cls": "person", "attrs": {"attire": "black uniform", "gender": "guard"}, "zone": "north_fence"}
+{"ts": "2026-12-04T22:13:00", "cls": "person", "attrs": {"attire": "black uniform", "gender": "guard"}, "zone": "warehouse_door"}
+{"ts": "2026-12-05T01:14:00", "cls": "person", "attrs": {"attire": "black uniform", "gender": "guard"}, "zone": "north_fence"}
+{"ts": "2026-12-05T04:08:00", "cls": "person", "attrs": {"attire": "black uniform", "gender": "guard"}, "zone": "warehouse_door"}
+{"ts": "2026-12-05T07:40:00", "cls": "vehicle", "attrs": {"type": "car", "color": "silver", "make": "toyota", "model": "corolla", "plate": "MH12AB1234"}, "zone": "main_gate"}
+{"ts": "2026-12-05T07:53:00", "cls": "person", "attrs": {"attire": "hi-vis vest", "gender": "woman"}, "zone": "parking"}
+{"ts": "2026-12-05T09:09:00", "cls": "vehicle", "attrs": {"type": "box_truck", "color": "white", "make": "isuzu"}, "zone": "main_gate"}
+{"ts": "2026-12-05T09:28:00", "cls": "vehicle", "attrs": {"type": "box_truck", "color": "white", "make": "isuzu"}, "zone": "loading_bay"}
+{"ts": "2026-12-05T12:13:00", "cls": "person", "attrs": {"attire": "hi-vis vest", "gender": "woman"}, "zone": "loading_bay"}
+{"ts": "2026-12-05T17:33:00", "cls": "vehicle", "attrs": {"type": "car", "color": "silver", "make": "toyota", "model": "corolla", "plate": "MH12AB1234"}, "zone": "main_gate"}
+{"ts": "2026-12-05T19:10:00", "cls": "person", "attrs": {"attire": "black uniform", "gender": "guard"}, "zone": "warehouse_door"}
+{"ts": "2026-12-05T22:02:00", "cls": "person", "attrs": {"attire": "black uniform", "gender": "guard"}, "zone": "loading_bay"}
+{"ts": "2026-12-06T01:03:00", "cls": "person", "attrs": {"attire": "black uniform", "gender": "guard"}, "zone": "loading_bay"}
+{"ts": "2026-12-06T04:27:00", "cls": "person", "attrs": {"attire": "black uniform", "gender": "guard"}, "zone": "loading_bay"}
+{"ts": "2026-12-06T14:40:00", "cls": "animal", "attrs": {"type": "dog"}, "zone": "parking"}
+{"ts": "2026-12-06T19:23:00", "cls": "person", "attrs": {"attire": "black uniform", "gender": "guard"}, "zone": "loading_bay"}
+{"ts": "2026-12-06T22:17:00", "cls": "person", "attrs": {"attire": "black uniform", "gender": "guard"}, "zone": "warehouse_door"}
+{"ts": "2026-12-07T01:29:00", "cls": "person", "attrs": {"attire": "black uniform", "gender": "guard"}, "zone": "loading_bay"}
+{"ts": "2026-12-07T04:02:00", "cls": "person", "attrs": {"attire": "black uniform", "gender": "guard"}, "zone": "north_fence"}
+{"ts": "2026-12-07T07:51:00", "cls": "person", "attrs": {"attire": "hi-vis vest", "gender": "woman"}, "zone": "parking"}
+{"ts": "2026-12-07T07:54:00", "cls": "vehicle", "attrs": {"type": "car", "color": "silver", "make": "toyota", "model": "corolla", "plate": "MH12AB1234"}, "zone": "main_gate"}
+{"ts": "2026-12-07T09:04:00", "cls": "vehicle", "attrs": {"type": "box_truck", "color": "white", "make": "isuzu"}, "zone": "main_gate"}
+{"ts": "2026-12-07T09:17:00", "cls": "vehicle", "attrs": {"type": "box_truck", "color": "white", "make": "isuzu"}, "zone": "loading_bay"}
+{"ts": "2026-12-07T12:43:00", "cls": "person", "attrs": {"attire": "hi-vis vest", "gender": "woman"}, "zone": "loading_bay"}
+{"ts": "2026-12-07T17:31:00", "cls": "vehicle", "attrs": {"type": "car", "color": "silver", "make": "toyota", "model": "corolla", "plate": "MH12AB1234"}, "zone": "main_gate"}
+{"ts": "2026-12-07T19:24:00", "cls": "person", "attrs": {"attire": "black uniform", "gender": "guard"}, "zone": "loading_bay"}
+{"ts": "2026-12-07T22:02:00", "cls": "person", "attrs": {"attire": "black uniform", "gender": "guard"}, "zone": "warehouse_door"}
+{"ts": "2026-12-08T01:27:00", "cls": "person", "attrs": {"attire": "black uniform", "gender": "guard"}, "zone": "warehouse_door"}
+{"ts": "2026-12-08T04:12:00", "cls": "person", "attrs": {"attire": "black uniform", "gender": "guard"}, "zone": "loading_bay"}
+{"ts": "2026-12-08T07:45:00", "cls": "person", "attrs": {"attire": "hi-vis vest", "gender": "woman"}, "zone": "parking"}
+{"ts": "2026-12-08T07:46:00", "cls": "vehicle", "attrs": {"type": "car", "color": "silver", "make": "toyota", "model": "corolla", "plate": "MH12AB1234"}, "zone": "main_gate"}
+{"ts": "2026-12-08T09:13:00", "cls": "vehicle", "attrs": {"type": "box_truck", "color": "white", "make": "isuzu"}, "zone": "main_gate"}
+{"ts": "2026-12-08T09:32:00", "cls": "vehicle", "attrs": {"type": "box_truck", "color": "white", "make": "isuzu"}, "zone": "loading_bay"}
+{"ts": "2026-12-08T12:17:00", "cls": "person", "attrs": {"attire": "hi-vis vest", "gender": "woman"}, "zone": "loading_bay"}
+{"ts": "2026-12-08T13:58:00", "cls": "animal", "attrs": {"type": "dog"}, "zone": "parking"}
+{"ts": "2026-12-08T17:36:00", "cls": "vehicle", "attrs": {"type": "car", "color": "silver", "make": "toyota", "model": "corolla", "plate": "MH12AB1234"}, "zone": "main_gate"}
+{"ts": "2026-12-08T19:21:00", "cls": "person", "attrs": {"attire": "black uniform", "gender": "guard"}, "zone": "north_fence"}
+{"ts": "2026-12-08T22:02:00", "cls": "person", "attrs": {"attire": "black uniform", "gender": "guard"}, "zone": "north_fence"}
+{"ts": "2026-12-08T22:31:00", "cls": "vehicle", "attrs": {"type": "van", "color": "white"}, "zone": "main_gate"}
+{"ts": "2026-12-08T22:40:00", "cls": "vehicle", "attrs": {"type": "van", "color": "white"}, "zone": "loading_bay"}
+{"ts": "2026-12-09T01:20:00", "cls": "person", "attrs": {"attire": "black uniform", "gender": "guard"}, "zone": "warehouse_door"}
+{"ts": "2026-12-09T04:17:00", "cls": "person", "attrs": {"attire": "black uniform", "gender": "guard"}, "zone": "north_fence"}
+{"ts": "2026-12-09T07:47:00", "cls": "vehicle", "attrs": {"type": "car", "color": "silver", "make": "toyota", "model": "corolla", "plate": "MH12AB1234"}, "zone": "main_gate"}
+{"ts": "2026-12-09T07:48:00", "cls": "person", "attrs": {"attire": "hi-vis vest", "gender": "woman"}, "zone": "parking"}
+{"ts": "2026-12-09T09:29:00", "cls": "vehicle", "attrs": {"type": "box_truck", "color": "white", "make": "isuzu"}, "zone": "loading_bay"}
+{"ts": "2026-12-09T09:35:00", "cls": "vehicle", "attrs": {"type": "box_truck", "color": "white", "make": "isuzu"}, "zone": "main_gate"}
+{"ts": "2026-12-09T13:28:00", "cls": "person", "attrs": {"attire": "hi-vis vest", "gender": "woman"}, "zone": "loading_bay"}
+{"ts": "2026-12-09T15:53:00", "cls": "animal", "attrs": {"type": "dog"}, "zone": "parking"}
+{"ts": "2026-12-09T17:45:00", "cls": "vehicle", "attrs": {"type": "car", "color": "silver", "make": "toyota", "model": "corolla", "plate": "MH12AB1234"}, "zone": "main_gate"}
+{"ts": "2026-12-09T19:26:00", "cls": "person", "attrs": {"attire": "black uniform", "gender": "guard"}, "zone": "warehouse_door"}
+{"ts": "2026-12-09T22:07:00", "cls": "person", "attrs": {"attire": "black uniform", "gender": "guard"}, "zone": "warehouse_door"}
+{"ts": "2026-12-10T01:25:00", "cls": "person", "attrs": {"attire": "black uniform", "gender": "guard"}, "zone": "loading_bay"}
+{"ts": "2026-12-10T04:12:00", "cls": "person", "attrs": {"attire": "black uniform", "gender": "guard"}, "zone": "loading_bay"}
+{"ts": "2026-12-10T07:50:00", "cls": "person", "attrs": {"attire": "hi-vis vest", "gender": "woman"}, "zone": "parking"}
+{"ts": "2026-12-10T07:53:00", "cls": "vehicle", "attrs": {"type": "car", "color": "silver", "make": "toyota", "model": "corolla", "plate": "MH12AB1234"}, "zone": "main_gate"}
+{"ts": "2026-12-10T09:31:00", "cls": "vehicle", "attrs": {"type": "box_truck", "color": "white", "make": "isuzu"}, "zone": "main_gate"}
+{"ts": "2026-12-10T09:40:00", "cls": "vehicle", "attrs": {"type": "box_truck", "color": "white", "make": "isuzu"}, "zone": "loading_bay"}
+{"ts": "2026-12-10T11:57:00", "cls": "person", "attrs": {"attire": "hi-vis vest", "gender": "woman"}, "zone": "loading_bay"}
+{"ts": "2026-12-10T17:45:00", "cls": "vehicle", "attrs": {"type": "car", "color": "silver", "make": "toyota", "model": "corolla", "plate": "MH12AB1234"}, "zone": "main_gate"}
+{"ts": "2026-12-10T19:20:00", "cls": "person", "attrs": {"attire": "black uniform", "gender": "guard"}, "zone": "loading_bay"}
+{"ts": "2026-12-10T22:04:00", "cls": "person", "attrs": {"attire": "black uniform", "gender": "guard"}, "zone": "loading_bay"}
+{"ts": "2026-12-11T01:04:00", "cls": "person", "attrs": {"attire": "black uniform", "gender": "guard"}, "zone": "warehouse_door"}
+{"ts": "2026-12-11T04:23:00", "cls": "person", "attrs": {"attire": "black uniform", "gender": "guard"}, "zone": "north_fence"}
+{"ts": "2026-12-11T07:53:00", "cls": "vehicle", "attrs": {"type": "car", "color": "silver", "make": "toyota", "model": "corolla", "plate": "MH12AB1234"}, "zone": "main_gate"}
+{"ts": "2026-12-11T07:53:00", "cls": "person", "attrs": {"attire": "hi-vis vest", "gender": "woman"}, "zone": "parking"}
+{"ts": "2026-12-11T09:25:00", "cls": "vehicle", "attrs": {"type": "box_truck", "color": "white", "make": "isuzu"}, "zone": "main_gate"}
+{"ts": "2026-12-11T09:38:00", "cls": "vehicle", "attrs": {"type": "box_truck", "color": "white", "make": "isuzu"}, "zone": "loading_bay"}
+{"ts": "2026-12-11T11:05:00", "cls": "person", "attrs": {"attire": "brown uniform", "gender": "courier"}, "zone": "main_gate"}
+{"ts": "2026-12-11T13:24:00", "cls": "person", "attrs": {"attire": "hi-vis vest", "gender": "woman"}, "zone": "loading_bay"}
+{"ts": "2026-12-11T14:54:00", "cls": "animal", "attrs": {"type": "dog"}, "zone": "parking"}
+{"ts": "2026-12-11T17:43:00", "cls": "vehicle", "attrs": {"type": "car", "color": "silver", "make": "toyota", "model": "corolla", "plate": "MH12AB1234"}, "zone": "main_gate"}
+{"ts": "2026-12-11T19:16:00", "cls": "person", "attrs": {"attire": "black uniform", "gender": "guard"}, "zone": "loading_bay"}
+{"ts": "2026-12-11T22:02:00", "cls": "person", "attrs": {"attire": "black uniform", "gender": "guard"}, "zone": "warehouse_door"}
+{"ts": "2026-12-12T01:27:00", "cls": "person", "attrs": {"attire": "black uniform", "gender": "guard"}, "zone": "warehouse_door"}
+{"ts": "2026-12-12T04:04:00", "cls": "person", "attrs": {"attire": "black uniform", "gender": "guard"}, "zone": "north_fence"}
+{"ts": "2026-12-12T07:48:00", "cls": "vehicle", "attrs": {"type": "car", "color": "silver", "make": "toyota", "model": "corolla", "plate": "MH12AB1234"}, "zone": "main_gate"}
+{"ts": "2026-12-12T07:59:00", "cls": "person", "attrs": {"attire": "hi-vis vest", "gender": "woman"}, "zone": "parking"}
+{"ts": "2026-12-12T09:24:00", "cls": "vehicle", "attrs": {"type": "box_truck", "color": "white", "make": "isuzu"}, "zone": "main_gate"}
+{"ts": "2026-12-12T09:53:00", "cls": "vehicle", "attrs": {"type": "box_truck", "color": "white", "make": "isuzu"}, "zone": "loading_bay"}
+{"ts": "2026-12-12T11:38:00", "cls": "person", "attrs": {"attire": "hi-vis vest", "gender": "woman"}, "zone": "loading_bay"}
+{"ts": "2026-12-12T17:37:00", "cls": "vehicle", "attrs": {"type": "car", "color": "silver", "make": "toyota", "model": "corolla", "plate": "MH12AB1234"}, "zone": "main_gate"}
+{"ts": "2026-12-12T19:16:00", "cls": "person", "attrs": {"attire": "black uniform", "gender": "guard"}, "zone": "loading_bay"}
+{"ts": "2026-12-12T22:17:00", "cls": "person", "attrs": {"attire": "black uniform", "gender": "guard"}, "zone": "warehouse_door"}
+{"ts": "2026-12-13T01:21:00", "cls": "person", "attrs": {"attire": "black uniform", "gender": "guard"}, "zone": "north_fence"}
+{"ts": "2026-12-13T04:03:00", "cls": "person", "attrs": {"attire": "black uniform", "gender": "guard"}, "zone": "north_fence"}
+{"ts": "2026-12-13T15:04:00", "cls": "animal", "attrs": {"type": "dog"}, "zone": "parking"}
+{"ts": "2026-12-13T19:24:00", "cls": "person", "attrs": {"attire": "black uniform", "gender": "guard"}, "zone": "north_fence"}
+{"ts": "2026-12-13T22:10:00", "cls": "person", "attrs": {"attire": "black uniform", "gender": "guard"}, "zone": "warehouse_door"}
+{"ts": "2026-12-14T01:09:00", "cls": "person", "attrs": {"attire": "black uniform", "gender": "guard"}, "zone": "loading_bay"}
+{"ts": "2026-12-14T04:05:00", "cls": "person", "attrs": {"attire": "black uniform", "gender": "guard"}, "zone": "loading_bay"}
+{"ts": "2026-12-14T07:43:00", "cls": "vehicle", "attrs": {"type": "car", "color": "silver", "make": "toyota", "model": "corolla", "plate": "MH12AB1234"}, "zone": "main_gate"}
+{"ts": "2026-12-14T07:56:00", "cls": "person", "attrs": {"attire": "hi-vis vest", "gender": "woman"}, "zone": "parking"}
+{"ts": "2026-12-14T09:21:00", "cls": "vehicle", "attrs": {"type": "box_truck", "color": "white", "make": "isuzu"}, "zone": "loading_bay"}
+{"ts": "2026-12-14T09:32:00", "cls": "vehicle", "attrs": {"type": "box_truck", "color": "white", "make": "isuzu"}, "zone": "main_gate"}
+{"ts": "2026-12-14T13:07:00", "cls": "person", "attrs": {"attire": "hi-vis vest", "gender": "woman"}, "zone": "loading_bay"}
+{"ts": "2026-12-14T17:30:00", "cls": "vehicle", "attrs": {"type": "car", "color": "silver", "make": "toyota", "model": "corolla", "plate": "MH12AB1234"}, "zone": "main_gate"}
+{"ts": "2026-12-14T19:09:00", "cls": "person", "attrs": {"attire": "black uniform", "gender": "guard"}, "zone": "north_fence"}
+{"ts": "2026-12-14T22:16:00", "cls": "person", "attrs": {"attire": "black uniform", "gender": "guard"}, "zone": "north_fence"}
+{"ts": "2026-12-15T01:06:00", "cls": "person", "attrs": {"attire": "black uniform", "gender": "guard"}, "zone": "warehouse_door"}
+{"ts": "2026-12-15T04:11:00", "cls": "person", "attrs": {"attire": "black uniform", "gender": "guard"}, "zone": "warehouse_door"}
+{"ts": "2026-12-15T07:40:00", "cls": "person", "attrs": {"attire": "hi-vis vest", "gender": "woman"}, "zone": "parking"}
+{"ts": "2026-12-15T07:51:00", "cls": "vehicle", "attrs": {"type": "car", "color": "silver", "make": "toyota", "model": "corolla", "plate": "MH12AB1234"}, "zone": "main_gate"}
+{"ts": "2026-12-15T09:16:00", "cls": "vehicle", "attrs": {"type": "box_truck", "color": "white", "make": "isuzu"}, "zone": "loading_bay"}
+{"ts": "2026-12-15T09:31:00", "cls": "vehicle", "attrs": {"type": "box_truck", "color": "white", "make": "isuzu"}, "zone": "main_gate"}
+{"ts": "2026-12-15T12:02:00", "cls": "person", "attrs": {"attire": "brown uniform", "gender": "courier"}, "zone": "main_gate"}
+{"ts": "2026-12-15T12:46:00", "cls": "person", "attrs": {"attire": "hi-vis vest", "gender": "woman"}, "zone": "loading_bay"}
+{"ts": "2026-12-15T14:04:00", "cls": "animal", "attrs": {"type": "dog"}, "zone": "parking"}
+{"ts": "2026-12-15T17:35:00", "cls": "vehicle", "attrs": {"type": "car", "color": "silver", "make": "toyota", "model": "corolla", "plate": "MH12AB1234"}, "zone": "main_gate"}
+{"ts": "2026-12-15T19:28:00", "cls": "person", "attrs": {"attire": "black uniform", "gender": "guard"}, "zone": "loading_bay"}
+{"ts": "2026-12-15T22:07:00", "cls": "person", "attrs": {"attire": "black uniform", "gender": "guard"}, "zone": "warehouse_door"}
+{"ts": "2026-12-16T01:07:00", "cls": "person", "attrs": {"attire": "black uniform", "gender": "guard"}, "zone": "north_fence"}
+{"ts": "2026-12-16T04:30:00", "cls": "person", "attrs": {"attire": "black uniform", "gender": "guard"}, "zone": "warehouse_door"}
+{"ts": "2026-12-16T07:37:00", "cls": "vehicle", "attrs": {"type": "car", "color": "silver", "make": "toyota", "model": "corolla", "plate": "MH12AB1234"}, "zone": "main_gate"}
+{"ts": "2026-12-16T07:57:00", "cls": "person", "attrs": {"attire": "hi-vis vest", "gender": "woman"}, "zone": "parking"}
+{"ts": "2026-12-16T09:08:00", "cls": "vehicle", "attrs": {"type": "box_truck", "color": "white", "make": "isuzu"}, "zone": "main_gate"}
+{"ts": "2026-12-16T09:45:00", "cls": "vehicle", "attrs": {"type": "box_truck", "color": "white", "make": "isuzu"}, "zone": "loading_bay"}
+{"ts": "2026-12-16T13:08:00", "cls": "person", "attrs": {"attire": "hi-vis vest", "gender": "woman"}, "zone": "loading_bay"}
+{"ts": "2026-12-16T17:29:00", "cls": "vehicle", "attrs": {"type": "car", "color": "silver", "make": "toyota", "model": "corolla", "plate": "MH12AB1234"}, "zone": "main_gate"}
+{"ts": "2026-12-16T19:05:00", "cls": "person", "attrs": {"attire": "black uniform", "gender": "guard"}, "zone": "loading_bay"}
+{"ts": "2026-12-16T22:16:00", "cls": "person", "attrs": {"attire": "black uniform", "gender": "guard"}, "zone": "north_fence"}
+{"ts": "2026-12-17T01:13:00", "cls": "person", "attrs": {"attire": "black uniform", "gender": "guard"}, "zone": "warehouse_door"}
+{"ts": "2026-12-17T04:29:00", "cls": "person", "attrs": {"attire": "black uniform", "gender": "guard"}, "zone": "north_fence"}

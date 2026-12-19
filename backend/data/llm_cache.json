@@ -1,0 +1,458 @@
+{
+ "11c9906138ef88e0b1d14361": {
+  "headline": "Blue Ford F150 (V-03) entered Main Gate twice today, headlights off, not on allowlist",
+  "reasoning": "The vehicle made a second entry within 24\u202fhours, a behavior not seen in the past 14\u202fdays, and arrived after hours with its headlights off. Because it is not on the property\u2019s allowlist, this repeat, low\u2011visibility entry is atypical and could indicate unauthorized activity.",
+  "recommended_actions": [
+   "Stop the vehicle at the gate and request driver identification and purpose of visit",
+   "Review CCTV and sensor logs for the two visits to assess behavior and cargo",
+   "Record the incident, notify the on\u2011call security supervisor, and add the vehicle to a watchlist for future monitoring"
+  ],
+  "severity": "high"
+ },
+ "1a6ac9aed1a4068da4f47d21": {
+  "answer": "The suppressed alerts were:\n\n- **F22 - \u201cNew vehicle on site\u201d (07:46)** - The silver Toyota Corolla (V-01) was identified as a staff car that matches an allow-list entry and is within its normal schedule, so the rule was suppressed. [F22]  \n- **F37 - \u201cNew vehicle on site\u201d (09:12)** - The white Isuzu box truck (V-02) matches the FreshCo delivery-truck allow-list entry and is also within its usual operating window, leading to suppression. [F37]  \n- **F234 - \u201cLoitering\u201d (19:24)** - Guard P-04 was seen loitering at the Warehouse Door, but the person matches the night-guard allow-list entry and is on schedule, so the loitering alert was suppressed. [F234]",
+  "frames": [
+   22,
+   37,
+   234
+  ],
+  "source": "llm",
+  "trace": [
+   {
+    "input": {
+     "include_suppressed": true
+    },
+    "tool": "list_alerts"
+   }
+  ]
+ },
+ "2352a1c75adb836762e4cdee": {
+  "assessment": "This is a serious incident: both an unauthorized vehicle and a person were present after hours, the person tampered with a warehouse door, and neither were on the property allowlist.",
+  "open_questions": [
+   "Did the individual gain interior access to the warehouse after tampering with the door?",
+   "Was any cargo or equipment removed, damaged, or otherwise compromised?",
+   "Who was operating the Blue Ford F150 during the unauthorized presence?"
+  ],
+  "recommended_actions": [
+   "Inspect and secure the Warehouse Door for any forced entry or damage",
+   "Retrieve and review full video footage of the vehicle and person from all cameras",
+   "Conduct a sweep of the Loading Bay and warehouse for missing or altered items",
+   "Update the vehicle and personnel allowlists and reinforce after\u2011hours gate monitoring procedures"
+  ],
+  "summary": "At 23:38 the Blue Ford F150 (V-03) entered via the Main Gate after hours, triggering a critical alert [F256]; the same vehicle had earlier visited the site from 10:02\u201110:33 (Main Gate, Garage). It parked in the Loading Bay at 23:40 and remained there for about 12 minutes, with sightings at 23:43 and 23:52 [F258][F261][F270]. At 23:43 a man in a grey hoodie (P-02) appeared at the Loading Bay, later tampering with the Warehouse Door at 23:46 and generating a critical alert [F261][F264]; he had earlier been seen from 10:05\u201110:31 (Garage, Office). The man was again seen at the Warehouse Door at 23:49 and back at the Loading Bay at 23:52 [F267][F270], and the pickup left via the Main Gate at 23:55 [F273]. INC-05 began six minutes after the vehicle departed, but no shared person or vehicle was observed, so the link is unconfirmed.",
+  "title": "Unauthorized Vehicle and Person After\u2011Hours Intrusion"
+ },
+ "29cbc092de000862782b1640": {
+  "answer": "- 09:12 Main Gate - White Isuzu box truck entered the main gate (FreshCo logo) [F37]  \n- 09:15 Loading Bay - White Isuzu box truck reversed into the loading bay, guided by a woman in hi-vis vest [F40]  \n- 09:24 Loading Bay - White box truck parked; pallets unloaded by the same woman [F49]  \n- 09:36 Main Gate - White Isuzu box truck left through the main gate [F61]  \n- 10:02 Main Gate - Blue Ford F150 pickup entered, plate partially visible KA05 [F68]  \n- 10:05 Garage - Blue Ford F150 parked next to the garage; man in grey hoodie stepped out [F71]  \n- 10:31 Garage - Man in grey hoodie got back into the blue Ford F150 [F97]  \n- 10:33 Main Gate - Blue Ford F150 left through the main gate [F99]  \n- 23:38 Main Gate - Blue Ford F150 entered with headlights off [F256]  \n- 23:40 Loading Bay - Blue Ford F150 parked, engine off [F258]  \n- 23:43 Loading Bay - Blue F-150 still parked; man in grey hoodie standing beside it [F261]  \n- 23:52 Loading Bay - Blue Ford still idle; man in grey hoodie walking back to it [F270]  \n- 23:55 Main Gate - Blue Ford F150 left through the main gate, headlights still off [F273]",
+  "frames": [
+   37,
+   40,
+   49,
+   61,
+   68,
+   71,
+   97,
+   99,
+   256,
+   258,
+   261,
+   270,
+   273
+  ],
+  "source": "llm",
+  "trace": [
+   {
+    "input": {
+     "end": "2026-12-18T05:42:00",
+     "limit": 100,
+     "object": "truck",
+     "start": "2026-12-17T06:00:00"
+    },
+    "tool": "search_frames"
+   }
+  ]
+ },
+ "2c88a4d64c82a7f27ab39903": {
+  "summary": "Critical: smoke (19:14) and fire (19:16) at Warehouse Door, Blue Ford F150 (23:38), grey\u2011hooded man (23:46), dark\u2011jacketed person loitering (00:05); High: pickup entered twice (23:38) and parked 12\u202fmin (23:52), hooded man at Loading Bay (23:43), dark\u2011jacketed person after hours (00:01). Routine: known staff and deliveries."
+ },
+ "326b8407aed5042397be2677": {
+  "headline": "Unauthorized individual climbing Main Gate at 01:12",
+  "reasoning": "The person (P-01) was first seen today at 01:12 climbing the Main Gate, is not on the allowlist, and has no prior sightings in the last 14 days. Occurring after hours, this represents a clear breach of perimeter security and a potential intrusion risk.",
+  "recommended_actions": [
+   "Dispatch security personnel to the Main Gate to confront and verify the individual",
+   "Secure the gate to prevent further climbing and monitor the area with CCTV",
+   "Record the incident, notify the on\u2011call supervisor, and review access logs for any related activity"
+  ],
+  "severity": "critical"
+ },
+ "337709c29e30a98c89df47d5": {
+  "headline": "Critical: Unidentified individual loitering at Main Gate after hours",
+  "reasoning": "P-05, a person in a dark jacket, was first seen at 00:01 at the Main Gate, is not on the allowlist, has never been observed in the prior 14 days, and lingered for 4 minutes after hours. This is the first unknown after\u2011hours presence in 14 days and follows recent after\u2011hours activity (vehicle departure and tampering) in the same zone, raising the risk of unauthorized entry.",
+  "recommended_actions": [
+   "Approach P-05 at the Main Gate, verify identity, and escort them off the premises or to a secure area",
+   "Inspect the Main Gate and adjacent doors for any signs of forced entry or tampering",
+   "Review CCTV footage of the Main Gate and recent vehicle activity to determine any connection and log the incident"
+  ],
+  "severity": "critical"
+ },
+ "38981debbe9c4fdfbdbf5bdc": {
+  "answer": "The blue Ford F150 first appeared at **10:02** entering the main gate [F68].  \nLater, after re-entering at **23:38** [F256], its driver parked the truck in the loading-bay area (evidenced at 23:40, 23:43 and 23:52) [F258][F261][F270] and then left the site at **23:55** [F273].",
+  "frames": [
+   68,
+   256,
+   258,
+   261,
+   270,
+   273
+  ],
+  "source": "llm",
+  "trace": [
+   {
+    "input": {
+     "cls": "vehicle"
+    },
+    "tool": "list_entities"
+   },
+   {
+    "input": {
+     "entity_id": "V-03"
+    },
+    "tool": "get_entity"
+   }
+  ]
+ },
+ "3e2af41001b79646c898e0e3": {
+  "assessment": "The incident is critical due to an active fire at the Warehouse Door, posing immediate safety and property risks.",
+  "open_questions": [
+   "What ignited the fire at the Warehouse Door?",
+   "Did the guard attempt any fire mitigation before emergency services arrived?",
+   "Was any hazardous material present that contributed to the fire?"
+  ],
+  "recommended_actions": [
+   "Deploy fire suppression systems and evacuate personnel from the Warehouse Door area immediately.",
+   "Call emergency fire services and provide exact location and status.",
+   "Secure the area and preserve evidence for investigation, including guard observations.",
+   "Review and reinforce guard patrol procedures for rapid fire detection."
+  ],
+  "summary": "At 19:10 a guard in a black uniform was observed at the Warehouse Door [F220]. Four minutes later smoke was detected at the same location [F224], and two minutes after that a fire was spotted [F226]. The guard returned at 19:19 and again at 19:24 [F229][F234].",
+  "title": "Warehouse Door Fire Incident"
+ },
+ "452833ce07e2a712adfa277a": {
+  "headline": "Unidentified person in black hoodie at Main Gate after hours",
+  "reasoning": "The individual (P-01) is not on the allowlist and has never been observed at the depot in the past 14 days. Historically, no unknown persons have been present after 22:00, making this a deviation from the normal pattern and a potential security breach. Immediate verification is required to confirm whether this is an authorized after\u2011hours entry.",
+  "recommended_actions": [
+   "Approach the individual at a safe distance, request identification, and verify authorization",
+   "Secure the Main Gate area, monitor the person via CCTV, and ensure the gate remains locked until clearance",
+   "Record the incident details and notify the on\u2011call security supervisor for further action"
+  ],
+  "severity": "high"
+ },
+ "580f934025f12a1698f0dab1": {
+  "assumptions": [
+   "\"after 9 pm\" interpreted as time between 21:00 and 23:59"
+  ],
+  "category": "security",
+  "cooldown_min": 15,
+  "explanation": "Alert when any vehicle remains in the loading bay for more than 5 minutes after 9\u202fpm",
+  "id": "vehicle_loading_bay_dwell",
+  "message": "{subject} at {zone} for {dwell} min",
+  "name": "Vehicle dwell at Loading Bay after 9pm",
+  "scope": "entity",
+  "severity": "high",
+  "unsupported": [],
+  "when": {
+   "cls": [
+    "vehicle"
+   ],
+   "min_dwell_min": 5,
+   "time_between": [
+    "21:00",
+    "23:59"
+   ],
+   "zone": [
+    "loading_bay"
+   ]
+  }
+ },
+ "5b4d7424e2667e090087d5a7": {
+  "assessment": "The incident is serious because an unauthorized person loitered at a secured entry point for several minutes after hours, indicating a potential breach of perimeter security.",
+  "open_questions": [
+   "What is the true identity of the person in the dark jacket?",
+   "What was the purpose of the four\u2011minute loitering at the gate?",
+   "Did the individual have any assistance or equipment that could facilitate a breach?"
+  ],
+  "recommended_actions": [
+   "Detain or question the individual if still on site and secure the area.",
+   "Review all CCTV footage from the Main Gate to identify the person and any accomplices.",
+   "Update the allowlist and issue an immediate alert to all security personnel about the unauthorized presence.",
+   "Increase after\u2011hours monitoring and patrols at the Main Gate to prevent future loitering."
+  ],
+  "summary": "At 00:01 an unknown individual (P-05) in a dark jacket was spotted at the Main Gate after hours [F279]. The person was observed again at 00:03 [F281] and 00:05 [F283], triggering a critical loitering alert after remaining for four minutes [F283]. Additional sightings occurred at 00:07 [F285] before the individual left the premises at 00:10 [F288]. This activity began six minutes after vehicle V-03 exited the gate [F273], though no direct link has been confirmed.",
+  "title": "Unauthorized Loitering at Main Gate"
+ },
+ "68dc731d92b529200e7af57d": {
+  "answer": "Yes. A person in a dark jacket was observed at the main gate from 00:01 through 00:10 after midnight[F279][F281][F283][F285][F288].",
+  "frames": [
+   279,
+   281,
+   283,
+   285,
+   288
+  ],
+  "source": "llm",
+  "trace": [
+   {
+    "input": {
+     "limit": 10,
+     "start": "2026-12-18T00:00:00",
+     "zone": "main_gate"
+    },
+    "tool": "search_frames"
+   }
+  ]
+ },
+ "6ab5b79b445f7130f6f1c14d": {
+  "headline": "Unauthorized Blue Ford F150 (V-03) idling in Loading Bay after hours",
+  "reasoning": "The vehicle is not on the property allowlist and has never been observed in the prior 14\u202fdays, yet it re\u2011entered after hours and remained in the Loading Bay for 12\u202fminutes. This deviates from the normal pattern of authorized traffic and suggests a possible breach or misuse of the facility.",
+  "recommended_actions": [
+   "Confirm driver identity and purpose with on\u2011site security personnel",
+   "Secure the Loading Bay and ensure the vehicle vacates the area promptly",
+   "Review CCTV and gate logs for V\u201103 entries and capture license\u2011plate details for further investigation"
+  ],
+  "severity": "high"
+ },
+ "704e497f035550ad6614eebd": {
+  "assumptions": [
+   "'anyone' interpreted as person",
+   "'night' interpreted as 22:00-05:30",
+   "'hoodie' matched in attire_any"
+  ],
+  "category": "security",
+  "cooldown_min": 15,
+  "explanation": "Alert when a person wearing a hoodie is detected during night hours.",
+  "id": "hoodie_night_alert",
+  "message": "{subject} in hoodie detected at night",
+  "name": "Hoodie at Night",
+  "scope": "entity",
+  "severity": "high",
+  "unsupported": [],
+  "when": {
+   "attire_any": [
+    "hoodie"
+   ],
+   "cls": [
+    "person"
+   ],
+   "night": true
+  }
+ },
+ "754d96a34098b4d3a4f7c62d": {
+  "assumptions": [
+   "'after 9 pm' interpreted as time range 21:00 to 06:00 (until end of night)",
+   "any vehicle includes all vehicle types listed in type field",
+   "min_dwell_min of 5 minutes means dwell longer than 5 minutes"
+  ],
+  "category": "security",
+  "cooldown_min": 15,
+  "explanation": "Alert when a vehicle remains in the loading bay for more than five minutes after 9\u202fpm.",
+  "id": "vehicle_loading_bay_dwell",
+  "message": "{subject} at {zone} for {dwell} min",
+  "name": "Vehicle lingering at loading bay after hours",
+  "scope": "entity",
+  "severity": "high",
+  "unsupported": [],
+  "when": {
+   "cls": [
+    "vehicle"
+   ],
+   "min_dwell_min": 5,
+   "time_between": [
+    "21:00",
+    "06:00"
+   ],
+   "zone": [
+    "loading_bay"
+   ]
+  }
+ },
+ "789625f1121fefbdaca970d1": {
+  "answer": "The video captured the following tracked objects:\n\n- **Vehicles**: V-01 \u00b7 Silver Toyota Corolla, V-02 \u00b7 White Isuzu box truck, V-03 \u00b7 Blue Ford F150 pickup.  \n- **People**: P-01 \u00b7 Woman in hi-vis vest, P-02 \u00b7 Man in grey hoodie, P-03 \u00b7 Courier in brown uniform, P-04 \u00b7 Guard in black uniform, P-05 \u00b7 Person in dark jacket.  \n- **Animals**: A-01 \u00b7 Dog, A-02 \u00b7 Fox.  \n- **Hazard**: H-01 \u00b7 Fire.",
+  "frames": [],
+  "source": "llm",
+  "trace": [
+   {
+    "input": {
+     "cls": null
+    },
+    "tool": "list_entities"
+   }
+  ]
+ },
+ "82ac84cd533ec9c6920d00ef": {
+  "headline": "Unauthorized individual in black hoodie at Electrical Substation after hours",
+  "reasoning": "The person (P-01) is not on the allowlist, has never been seen in the prior 14 days, and was observed after hours\u2014a time when no unknown individuals were recorded in the last two weeks. This deviation from the normal pattern suggests a potential security breach at a critical facility and warrants immediate response.",
+  "recommended_actions": [
+   "Dispatch on\u2011site security to locate and safely detain the individual at the Electrical Substation",
+   "Secure and lock the Electrical Substation entry points and activate continuous CCTV monitoring of the area",
+   "Record the incident in the security log and review access control logs for any related anomalies"
+  ],
+  "severity": "critical"
+ },
+ "8789a80aae767ec98558ab0a": {
+  "headline": "Fire detected at Warehouse Door (Hazard H-01)",
+  "reasoning": "A new hazard (H-01) was first observed at the Warehouse Door just minutes before the fire alarm, indicating a rapid escalation from smoke to fire. Given the lack of prior incidents at this location, immediate containment is essential to prevent spread to adjacent storage areas.",
+  "recommended_actions": [
+   "Evacuate personnel from the Warehouse Door area and activate the nearest fire suppression system",
+   "Contact the fire department and on\u2011site emergency response team immediately",
+   "Secure the perimeter to prevent re\u2011entry and begin a headcount of all staff in the vicinity"
+  ],
+  "severity": "critical"
+ },
+ "8bd98b7b329b8d5399ed9373": {
+  "headline": "Drone low battery returning to dock, temporary coverage gap",
+  "reasoning": "The drone\u2019s battery fell to 24% triggering an automatic return, creating a short\u2011term blind spot in the depot\u2019s aerial surveillance. Given the depot\u2019s reliance on continuous drone coverage, this gap could allow activity to go unnoticed until the drone is recharged.",
+  "recommended_actions": [
+   "Send a technician to replace or recharge the drone battery and return it to service promptly",
+   "Activate alternative monitoring (fixed cameras or ground patrol) for the area while the drone is offline",
+   "Confirm the dock\u2019s charging status and update the drone\u2019s flight schedule to minimize future gaps"
+  ],
+  "severity": "medium"
+ },
+ "9d990c346fa8b2b1d4d0acf1": {
+  "headline": "Unidentified person in grey hoodie observed at Loading Bay after hours",
+  "reasoning": "P-02 is not on the allowlist, has never been seen in the past 14 days, and was first seen after 22:00, a time with zero prior unknown sightings. This deviation from the 14\u2011day pattern suggests a possible unauthorized intrusion.",
+  "recommended_actions": [
+   "Approach the individual, request identification, and detain if they cannot provide authorized credentials.",
+   "Secure the Loading Bay area, ensure lighting is active, and maintain visual monitoring until the situation is resolved.",
+   "Review CCTV footage of the Loading Bay and entry logs for P-02 and correlate with vehicle V-03 activity."
+  ],
+  "severity": "high"
+ },
+ "ca516029da66cd52ab1dc102": {
+  "answer": "During the night the depot saw several unauthorized activities:\n\n- At 23:38 a blue Ford F150 (V-03) entered the main gate after hours, later returning and idling in the loading bay for about 12 minutes (23:52) with its headlights off [F256][F270].  \n- A man in a grey hoodie (P-02) was detected at the loading bay at 23:43, then attempted to open the warehouse door at 23:46 [F261][F264].  \n- At 00:01 a different individual in a dark jacket (P-05) arrived at the main gate and loitered there for roughly 4 minutes before 00:05 [F279][F283].\n\nAll of these events triggered high- or critical-severity alerts for after-hours entry and loitering.",
+  "frames": [
+   256,
+   261,
+   264,
+   270,
+   279,
+   283
+  ],
+  "source": "llm",
+  "trace": [
+   {
+    "input": {
+     "end": "2026-12-18T05:42:00",
+     "start": "2026-12-17T22:00:00"
+    },
+    "tool": "list_alerts"
+   }
+  ]
+ },
+ "cad3fec69cbac4930be38523": {
+  "headline": "Critical: Smoke detected at Warehouse Door",
+  "reasoning": "Smoke (hazard H-01) was first observed at the Warehouse Door at 19:14, marking its initial sighting in the past 24\u202fhours. Although a night guard (P-04) was present and is allowlisted, the emergence of smoke constitutes an immediate fire risk that must be addressed without delay.",
+  "recommended_actions": [
+   "Dispatch a guard to the Warehouse Door to locate and assess the source of the smoke, initiating evacuation of nearby personnel if needed",
+   "Activate fire suppression systems and call the on\u2011site fire response team or local fire services",
+   "Confirm the presence and status of the allowlisted night guard and maintain continuous visual monitoring of the area until the hazard is cleared"
+  ],
+  "severity": "critical"
+ },
+ "dcf0787039f3a7cd0f4e924e": {
+  "headline": "Unauthorized individual P-02 tampering with Warehouse Door after hours",
+  "reasoning": "P-02 is a new, non\u2011allowlisted person who has never been observed in the past 14 days and attempted to open a secured warehouse door after 22:00, a time when no unknown persons have been recorded. This behavior directly violates access controls and poses an immediate security breach.",
+  "recommended_actions": [
+   "Dispatch on\u2011site security to intercept and detain P-02 at the Warehouse Door.",
+   "Secure the Warehouse Door, inspect for forced entry and ensure it is locked.",
+   "Review CCTV and log all recent activity for P-02 and V-03, and file an incident report."
+  ],
+  "severity": "critical"
+ },
+ "e03f02cf2efacb6f3227ccc4": {
+  "headline": "Unknown individual P-05 at Main Gate after hours",
+  "reasoning": "P-05 was first seen at 00:01 at the Main Gate, is not on the allowlist and has no record in the past 14 days. This occurs after hours and follows a series of recent suspicious events (unauthorized vehicle entries and a man tampering with a warehouse door). The combination of an unknown person and recent anomalies raises the risk of unauthorized access.",
+  "recommended_actions": [
+   "Stop P-05 at the gate and request identification; if unable to verify, escort the individual off\u2011site or detain per protocol",
+   "Notify on\u2011call security to monitor P-05's movements and secure all entry points",
+   "Review CCTV footage of the Main Gate and recent vehicle activity to correlate any further suspicious behavior"
+  ],
+  "severity": "high"
+ },
+ "e04355adf99c987473592cfb": {
+  "assessment": "The incident is of medium seriousness because the automatic return left the area unmonitored, creating a temporary security coverage gap.",
+  "open_questions": [
+   "How long will the coverage gap persist before the drone is fully recharged?",
+   "Are any high\u2011value assets or critical operations present in the area during the gap?",
+   "Is the battery\u2019s degradation rate within expected parameters or indicative of a larger issue?"
+  ],
+  "recommended_actions": [
+   "Recharge or replace the drone\u2019s battery immediately to restore coverage",
+   "Deploy a backup drone to maintain continuous surveillance during the recharge period",
+   "Inspect the battery health and update maintenance schedules to prevent future low\u2011battery events",
+   "Verify that the dock\u2019s charging station is functioning correctly"
+  ],
+  "summary": "At 14:59 the drone\u2019s battery fell to 24% [F203]. The system automatically triggered a return\u2011to\u2011dock for the drone [F203]. This created a coverage gap until the drone can be recharged [F203].",
+  "title": "Drone Battery Low Return-to-Dock"
+ },
+ "e4291ebc36e1ed0632a2895b": {
+  "assessment": "The event is low severity because it involved only an unauthorised vehicle entering and parking without any immediate hostile action, though the vehicle\u2019s later involvement in an intrusion suggests a potential concern.",
+  "open_questions": [
+   "Who was operating V-03 during the initial entry?",
+   "What was the intended purpose of the vehicle\u2019s presence at the garage?",
+   "Was any cargo or equipment loaded, unloaded, or transferred by the vehicle?"
+  ],
+  "recommended_actions": [
+   "Verify the driver\u2019s identity and purpose for the visit",
+   "Cross\u2011check the vehicle\u2019s registration against the allowlist and flag it as unauthorised",
+   "Review the full CCTV footage of the vehicle\u2019s movements for any suspicious activity",
+   "Update security logs to flag V-03 for heightened monitoring in future visits"
+  ],
+  "summary": "At 10:02 the Blue Ford F150 pickup (V-03) entered via the Main Gate [F68]. By 10:05 it was parked in the garage [F71]. This was the first sighting of V-03 today and it is not on the property\u2019s allowlist. The same vehicle returned 14\u202fhours later in incident INC-04, an attempted intrusion.",
+  "title": "Unauthorised Blue Ford F150 Entry"
+ },
+ "e813b5da3a7f1af8f53c159e": {
+  "headline": "Unlisted Blue Ford F150 (V-03) entered via Main Gate",
+  "reasoning": "The vehicle is not on the allowlist and has not been observed on the site in the past 14 days, indicating an unauthorized presence. Given the depot\u2019s strict vehicle whitelist, this could represent a breach of access controls and warrants immediate verification.",
+  "recommended_actions": [
+   "Confirm driver identity and purpose at the gate",
+   "Cross\u2011check the vehicle against scheduled deliveries and request supporting paperwork",
+   "Log the vehicle\u2019s movements and continue to monitor for any further activity"
+  ],
+  "severity": "low"
+ },
+ "f3ba12d16c73c9f665b9a919": {
+  "headline": "Blue Ford F150 (V-03) entered Main Gate at 23:38 with headlights off",
+  "reasoning": "The vehicle is not on the allowlist, has never been seen in the prior 14 days, and entered after hours with its headlights off, a behavior not observed in normal traffic. This combination of unknown status and concealment increases the risk of unauthorized activity.",
+  "recommended_actions": [
+   "Stop the vehicle at the gate and request driver identification and purpose.",
+   "Alert the on\u2011call guard and security supervisor; review live camera feeds for surrounding activity.",
+   "Record the incident in the log and initiate a site\u2011wide alert for any further unknown after\u2011hours entries."
+  ],
+  "severity": "critical"
+ },
+ "f8a7c7e1df20d9d455dc1876": {
+  "assumptions": [
+   "\"near the fence\" interpreted as zone_kind perimeter"
+  ],
+  "category": "security",
+  "cooldown_min": 15,
+  "explanation": "Alert when an animal is detected near the perimeter fence or at the substation",
+  "id": "animal_near_fence_or_substation",
+  "message": "{subject} detected near {zone}",
+  "name": "Animal Near Fence or Substation",
+  "scope": "entity",
+  "severity": "medium",
+  "unsupported": [
+   "cannot express OR condition for fence or substation; substation condition omitted"
+  ],
+  "when": {
+   "cls": [
+    "animal"
+   ],
+   "zone_kind": [
+    "perimeter"
+   ]
+  }
+ }
+}

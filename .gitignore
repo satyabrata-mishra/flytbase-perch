@@ -1,0 +1,64 @@
+# ---------- Secrets (never commit) ----------
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+*.pem
+*.key
+secrets/
+
+# ---------- Python ----------
+backend/.venv/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+# written by the tests, not part of the app
+backend/tests/_test_llm_cache.json
+
+# ---------- Runtime data ----------
+# The SQLite index is rebuilt from data/*.jsonl at startup.
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+# Keep: backend/data/*.jsonl, *.yaml, expected_alerts.json and llm_cache.json
+# (the cache ships with the deploy so the app shows AI output without spending quota).
+
+# ---------- Frontend (Next.js) ----------
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/*.tsbuildinfo
+frontend/next-env.d.ts
+frontend/.vercel/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Built dashboard: produced by build_frontend.sh locally and by the Dockerfile on deploy
+backend/static/
+
+# ---------- Editors, OS, tools ----------
+.claude/
+.github/modernize/
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+
+# ---------- Not ours to publish ----------
+# The assignment brief (FlytBase PDF) stays local.
+Agentic AI Engineering Assignment/

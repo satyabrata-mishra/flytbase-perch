@@ -1,0 +1,10 @@
+# Render blueprint: one free web service built from the Dockerfile.
+services:
+  - type: web
+    name: perch-drone-analyst
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false   # set in the Render dashboard; optional
