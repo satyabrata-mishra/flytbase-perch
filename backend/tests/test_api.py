@@ -25,7 +25,10 @@ def test_custom_scenario_streams_alerts():
     with TestClient(app) as c:
         r = c.post("/api/scenario", json={"text": text})
         events = [l for l in r.text.splitlines() if l.startswith("data:")]
-        assert len(events) == 4 and '"perimeter_breach"' in r.text
+        assert len(events) == 5 and '"perimeter_breach"' in r.text
         incs = json.loads(events[2][6:])["incidents"]
         assert len(incs) == 1 and incs[0]["kind"] == "Attempted intrusion"
+        plans = json.loads(events[3][6:])["responses"]  # response flights launch from the dock in scenarios
+        assert len(plans) == 1 and plans[0]["start"]["source"] == "dock" and plans[0]["mode"] == "person"
+        assert c.get("/api/responses").json()
         assert c.post("/api/scenario", json={"text": "nonsense"}).status_code == 422

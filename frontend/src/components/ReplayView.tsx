@@ -1,8 +1,11 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Alert, FrameResult, Mission, SEV, hhmm } from "@/lib/api";
+import { Alert, FrameResult, Mission, ResponsePlan, SEV, api, hhmm } from "@/lib/api";
+import { useDecisions } from "@/lib/decisions";
+import { useFetch } from "@/lib/useFetch";
 import { AlertCard, ClassDot, Empty, Panel } from "./ui";
 import { MapMarker, SiteMap } from "./SiteMap";
+import { ResponseCard, planAt, useFlightSim } from "./ResponseCard";
 
 const SPEEDS = [1, 4, 12, 30];
 
@@ -14,15 +17,20 @@ export function ReplayView({ mission, results, onFrame }: {
   const [speed, setSpeed] = useState(4);
   const [showSuppressed, setShowSuppressed] = useState(false);
   const last = results.length - 1;
+  const plans = useFetch<ResponsePlan[]>("responses", api.responses).data;
+  const decisions = useDecisions();
+  // The replay stops where the agent proposes a response flight, so the operator can decide.
+  const stopAt = useMemo(() => new Set((plans ?? []).filter((p) => !decisions[p.id])
+    .map((p) => results.findIndex((r) => r.frame.id === p.trigger.frame_id))), [plans, decisions, results]);
 
   useEffect(() => {
     if (!playing) return;
     const t = setInterval(() => setIdx((i) => {
-      if (i >= last) { setPlaying(false); return i; }
+      if (i >= last || stopAt.has(i + 1)) { setPlaying(false); return Math.min(i + 1, last); }
       return i + 1;
     }), 900 / speed);
     return () => clearInterval(t);
-  }, [playing, speed, last]);
+  }, [playing, speed, last, stopAt]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -49,6 +57,12 @@ export function ReplayView({ mission, results, onFrame }: {
     id: d.entity_id, cls: d.cls, x: f.x ?? 0, y: f.y ?? 0, label: d.summary,
     alert: cur.alerts.some((a) => a.status === "raised" && (a.entity_id === d.entity_id || d.cls === "hazard")),
   }));
+  // The response flight for the incident in progress: proposed at its trigger frame, shown until shortly after it ends.
+  const plan = (plans ?? []).filter((p) => p.trigger.frame_id <= f.id
+    && new Date(f.ts).getTime() <= new Date(p.coverage?.to ?? p.trigger.ts).getTime() + 3 * 60e3).at(-1);
+  const sofar = plan ? planAt(plan, f.ts) : null;
+  const approved = !!plan && decisions[plan.id] === "approved";
+  const ghost = useFlightSim(sofar?.path ?? [], approved);
   const curRaised = cur.alerts.filter((a) => a.status === "raised");
   const topSev = curRaised.sort((a, b) => sevRank(b) - sevRank(a))[0];
 
@@ -102,15 +116,23 @@ export function ReplayView({ mission, results, onFrame }: {
               </span>
             ))}
           </div>
+          {plan && <div className="mt-3"><ResponseCard key={plan.id} plan={plan} now={f.ts} compact /></div>}
         </div>
       </Panel>
 
       {/* site map */}
       <Panel className="lg:col-span-4" title="Site map · telemetry" bodyClass="p-3"
         right={<span className="text-xs text-slate-500">{mission.site.name}</span>}>
-        <div className="h-full min-h-72">
+        <div className="relative h-full min-h-72">
           <SiteMap zones={mission.site.zones} size={mission.site.size} trail={trail} markers={markers} highlight={f.zone}
-            drone={f.x != null ? { x: f.x, y: f.y!, heading: f.heading_deg ?? 0 } : null} />
+            drone={f.x != null ? { x: f.x, y: f.y!, heading: f.heading_deg ?? 0 } : null}
+            route={sofar && plan && decisions[plan.id] !== "rejected" ? { path: sofar.path, home: sofar.home, approved } : null} ghost={ghost} />
+          {plan && (
+            <div className="absolute inset-x-0 bottom-0 flex flex-wrap gap-x-3 gap-y-1 text-[10.5px] text-slate-500">
+              <span><span className="text-teal-300">▲</span> scripted patrol (recorded telemetry)</span>
+              <span><span className="text-amber-300">▲</span> response flight (simulated)</span>
+            </div>
+          )}
         </div>
       </Panel>
 

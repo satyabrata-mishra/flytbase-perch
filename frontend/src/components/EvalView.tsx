@@ -36,8 +36,8 @@ export function EvalView({ mission }: { mission: Mission }) {
             The scenario includes deliberate near-misses: a courier waiting 3 min at noon, the night guard at the warehouse door, the daily delivery truck.</li>
         </ul>
         <p className="text-slate-400">Caveat: the captions above are scripted, so these scores are in-distribution. The robustness test
-          below re-scores the same mission on captions written in other words. 61 automated tests (pytest) cover perception, memory,
-          rules, plain-English rules, incidents and the API.</p>
+          below re-scores the same mission on captions written in other words. 66 automated tests (pytest) cover perception, memory,
+          rules, plain-English rules, incidents, response flights and the API.</p>
       </Panel>
       <Robustness />
     </div>

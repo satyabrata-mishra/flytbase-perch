@@ -112,6 +112,25 @@ would let a stranger in black inherit the guard's allowlist status. Still open o
 key on class, zone and time; identity is the weak point. Next step: an LLM extractor as a fallback when the parser
 sees a person with no attire.
 
+### Feature: autonomous response flights (the agent acts)
+Asked for three "next level" options; I chose the drone acting on its own alerts over an operator-feedback loop and
+an anomaly detector, because it turns the analyst into an agent and matches what docked-drone platforms do.
+
+Decisions: the planner is deterministic code with hard limits (geofence 3 m inside the boundary, 30% battery reserve,
+altitude per target type), not the LLM, and nothing flies without operator approval; a loudspeaker warning needs its
+own approval. Battery drain (0.8%/min) is the median measured from the mission telemetry, not a guess. Approvals stay
+in the browser, so one visitor's approval never changes what the next one sees. No drone is connected: flights are
+simulated on the map and labelled as such.
+
+What testing changed: the first plans said "fly 3 m to the Main Gate" because the trigger frame already has the drone
+overhead, so plans now say "stay on target instead of resuming patrol"; a person leaving was told to "record the
+plate"; and the replay originally showed the whole plan at 23:38, leaking re-targets that only happen at 23:43 and
+23:46, so every waypoint now carries the time it was decided. A test caught hold time rounded up (0.75 min shown as
+1 min while the text said "hand over"); hold time now rounds down, since battery is a hard limit.
+
+The measurable result: during the night intrusion the scripted patrol had the intruders in view in 7 of 18 minutes,
+and the fire in 2 of 11. The plan keeps the target in view.
+
 ## 4. Honest caveats
 - The headline 100% scores are on scripted captions (in-distribution). On a held-out caption set written by another
   model the core still finds every object and raises every expected alert, but identity drops to 64% (see the

@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
-import { API, Alert, FrameResult, Incident, hhmm } from "@/lib/api";
+import { API, Alert, FrameResult, Incident, ResponsePlan, hhmm } from "@/lib/api";
+import { ResponseCard } from "./ResponseCard";
 import { AlertCard, Chip, ClassDot, Empty, Panel, SeverityBadge, Spinner } from "./ui";
 
 const PRESETS: Record<string, string> = {
@@ -29,9 +30,10 @@ export function ScenarioView({ onFrameText }: { onFrameText?: string }) {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const [incs, setIncs] = useState<Incident[]>([]);
+  const [plans, setPlans] = useState<ResponsePlan[]>([]);
 
   const run = async () => {
-    setOut([]); setIncs([]); setErr(null); setBusy(true);
+    setOut([]); setIncs([]); setPlans([]); setErr(null); setBusy(true);
     try {
       const r = await fetch(API + "/api/scenario", {
         method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text }),
@@ -49,6 +51,8 @@ export function ScenarioView({ onFrameText }: { onFrameText?: string }) {
         for (const p of parts) {
           const data = JSON.parse(p.replace(/^data: /, ""));
           if (data.incidents) setIncs(data.incidents);
+          // Scenario plans get their own ids, so approving one never approves a mission plan.
+          else if (data.responses) setPlans(data.responses.map((x: ResponsePlan) => ({ ...x, id: `SCN-${x.id}-${Date.now()}` })));
           else if (!data.done) setOut((o) => [...o, data]);
         }
       }
@@ -99,6 +103,7 @@ export function ScenarioView({ onFrameText }: { onFrameText?: string }) {
             <p className="mt-0.5 text-[11px] text-slate-400">{hhmm(i.start)}–{hhmm(i.end)} · {i.alert_ids.length} alert{i.alert_ids.length === 1 ? "" : "s"} grouped</p>
           </div>
         ))}
+        {plans.map((p) => <ResponseCard key={p.id} plan={p} compact />)}
         {alerts.length === 0 ? <Empty>{out.length && !busy ? "No alerts: the agent judged this activity routine." : "Alerts appear here."}</Empty>
           : alerts.map((a) => <AlertCard key={`${a.id}-${a.rule_id}`} a={a} compact />)}
       </Panel>

@@ -22,6 +22,7 @@ from .config import DATA, ROOT, load_site
 from .evaluate import evaluate
 from .incidents import build_incidents
 from . import nl_rules
+from .response import Planner, plan_responses
 from .rules import RulesEngine, load_rules
 from .llm import get_llm
 from .pipeline import Pipeline, load_frames
@@ -44,6 +45,7 @@ def build_mission() -> None:
     incidents = build_incidents(store, site, llm)
     STATE.update(site=site, store=store, frames=frames, results=results, incidents=incidents, custom_rules=[],
                  agent=Agent(store, site.name, llm, incidents=incidents), summary=mission_summary(store, llm),
+                 responses=plan_responses(incidents, results, site),
                  evaluation=evaluate(store, frames), build_ms=round((time.perf_counter() - t0) * 1000))
     log.info("mission built: %d frames in %d ms (llm live=%s)", len(frames), STATE["build_ms"], llm.live)
 
@@ -200,6 +202,13 @@ def incident(incident_id: str):
     return inc
 
 
+@app.get("/api/responses")
+def responses():
+    """Autonomous response flights the agent proposes, one per serious incident. Simulated: no drone is connected,
+    and approval happens in the operator's browser."""
+    return STATE["responses"]
+
+
 # ---------------- rules in plain English ----------------
 class RuleTextIn(BaseModel):
     text: str = Field(min_length=5, max_length=400)
@@ -323,6 +332,10 @@ async def scenario(body: ScenarioIn, req: Request):
         # Scenario incidents use the template report: live LLM calls here would burn the free-tier quota.
         incs = await asyncio.to_thread(build_incidents, store, site, None)
         yield f"data: {json.dumps({'incidents': incs}, default=str)}\n\n"
+        # Scenario frames have no real telemetry, so response flights launch from the dock with a full battery.
+        dock = Planner(site).dock
+        plans = plan_responses(incs, None, site, start={**dock, "battery": 100.0, "where": "the dock", "source": "dock"})
+        yield f"data: {json.dumps({'responses': plans}, default=str)}\n\n"
         yield "data: {\"done\": true}\n\n"
 
     return StreamingResponse(stream(), media_type="text/event-stream")

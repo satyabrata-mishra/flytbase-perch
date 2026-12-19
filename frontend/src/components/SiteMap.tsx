@@ -8,9 +8,13 @@ const KIND_FILL: Record<string, string> = {
 };
 
 /** Top-down site plan. Site coordinates have y pointing north, so they are flipped for SVG. */
-export function SiteMap({ zones, size, drone, trail = [], markers = [], highlight }: {
+export function SiteMap({ zones, size, drone, trail = [], markers = [], highlight, route, ghost }: {
   zones: Zone[]; size: { w: number; h: number }; drone?: { x: number; y: number; heading: number } | null;
   trail?: { x: number; y: number }[]; markers?: MapMarker[]; highlight?: string | null;
+  /** A planned response flight: outbound path, then the leg home to the dock. */
+  route?: { path: { x: number; y: number; kind?: string }[]; home: { x: number; y: number }[]; approved?: boolean } | null;
+  /** Position of the simulated response drone. */
+  ghost?: { x: number; y: number; heading: number } | null;
 }) {
   const H = size.h;
   const fy = (y: number) => H - y;
@@ -39,6 +43,19 @@ export function SiteMap({ zones, size, drone, trail = [], markers = [], highligh
         <polyline points={trail.map((p) => `${p.x},${fy(p.y)}`).join(" ")} fill="none"
           stroke="#2dd4bf" strokeOpacity="0.35" strokeWidth="0.8" strokeDasharray="1.5 1.5" />
       )}
+      {route && route.path.length > 1 && (
+        <g>
+          <polyline points={route.home.map((p) => `${p.x},${fy(p.y)}`).join(" ")} fill="none"
+            stroke="#fbbf24" strokeOpacity="0.3" strokeWidth="0.6" strokeDasharray="1 2" />
+          <polyline points={route.path.map((p) => `${p.x},${fy(p.y)}`).join(" ")} fill="none"
+            stroke="#fbbf24" strokeOpacity={route.approved ? 0.9 : 0.6} strokeWidth="0.9" strokeDasharray={route.approved ? undefined : "2.5 1.5"}
+            strokeLinejoin="round" />
+          {route.path.filter((p) => p.kind === "transit" || p.kind === "follow").map((p, i) => (
+            <rect key={i} x={p.x - 1.6} y={fy(p.y) - 1.6} width="3.2" height="3.2" transform={`rotate(45 ${p.x} ${fy(p.y)})`}
+              fill="#0b0f14" stroke="#fbbf24" strokeWidth="0.7" />
+          ))}
+        </g>
+      )}
       {markers.map((m, i) => {
         const x = m.x + (i % 3) * 5 - 5, y = fy(m.y) - Math.floor(i / 3) * 5;
         return (
@@ -53,6 +70,13 @@ export function SiteMap({ zones, size, drone, trail = [], markers = [], highligh
         <g transform={`translate(${drone.x} ${fy(drone.y)}) rotate(${drone.heading})`}>
           <circle r="7" fill="#2dd4bf" fillOpacity="0.08" stroke="#2dd4bf" strokeOpacity="0.4" strokeWidth="0.5" />
           <path d="M0 -4.2 L3 3.2 L0 1.6 L-3 3.2 Z" fill="#2dd4bf" />
+        </g>
+      )}
+      {ghost && (
+        <g transform={`translate(${ghost.x} ${fy(ghost.y)})`}>
+          <circle r="6" fill="#fbbf24" fillOpacity="0.12" stroke="#fbbf24" strokeOpacity="0.6" strokeWidth="0.5" className="pulse-ring" />
+          <path d="M0 -4.2 L3 3.2 L0 1.6 L-3 3.2 Z" fill="#fbbf24" transform={`rotate(${ghost.heading})`} />
+          <text x="5" y="-4" fontSize="3.4" fill="#fde68a" fontFamily="var(--font-geist-mono)">SIM</text>
         </g>
       )}
     </svg>

@@ -13,6 +13,7 @@ frame (caption + telemetry)
   → triage          evidence + LLM reasoning         only on rule hits (~4% of frames)
   → index           SQLite + FTS5                    query by time / object / zone / entity / text
   → incidents       related alerts → one case file    same entity or seen together; LLM writes the report
+  → response flight per serious incident             deterministic planner, operator approval, simulated flight
   → dashboard       replay · incidents · index · entities · Ask (tool-using agent) · Rules · Scenario lab · Evaluation
 
 Rules in plain English: an operator sentence → LLM draft → strict validator → read-back generated from the rule
@@ -23,7 +24,7 @@ Rules in plain English: an operator sentence → LLM draft → strict validator 
 ```powershell
 cd backend
 python -m venv .venv; .venv\Scripts\pip install -r requirements.txt
-.venv\Scripts\python -m pytest -q          # 61 tests
+.venv\Scripts\python -m pytest -q          # 66 tests
 cd ..; sh build_frontend.sh                 # builds the dashboard into backend/static
 backend\.venv\Scripts\python -m uvicorn perch.api:app --app-dir backend --port 8000
 ```
@@ -46,6 +47,7 @@ free plan; set `ANTHROPIC_API_KEY` in the dashboard.
 | `backend/perch/rules.py` + `data/rules.yaml` | declarative rules engine |
 | `backend/perch/triage.py` | evidence + LLM reasoning; the LLM may escalate but never downgrade |
 | `backend/perch/incidents.py` | groups alerts into incidents (case files) with timeline, memory links and an AI report |
+| `backend/perch/response.py` | autonomous response flights: target, pattern, re-targeting, geofence, battery reserve, coverage vs the real patrol (simulated: no drone connected) |
 | `backend/perch/nl_rules.py` | rules in plain English: LLM draft, validation, read-back, test run |
 | `backend/perch/store.py` | SQLite + FTS5 frame index |
 | `backend/perch/agent.py` | Q&A agent: LLM with 6 index tools (incl. incidents), answers cite frames `[F123]` |

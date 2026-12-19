@@ -97,6 +97,21 @@ export interface RobustSet { id: string; label: string; author: string; role: st
 
 export interface RuleList { builtin: RuleDef[]; custom: RuleDef[] }
 
+export interface Waypoint { x: number; y: number; alt: number | null; kind: "start" | "transit" | "orbit" | "hold" | "follow" | "return"; ts: string }
+export interface PlanStep { ts: string | null; text: string; needs_approval?: boolean }
+export interface ResponsePlan {
+  id: string; incident_id: string; severity: Severity; mode: "hazard" | "vehicle" | "person"; title: string;
+  trigger: { alert_id: number; frame_id: number; ts: string; rule_name: string; zone: string };
+  start: { x: number; y: number; battery: number; where: string; source: "patrol" | "dock" };
+  dock: { x: number; y: number }; waypoints: Waypoint[]; steps: PlanStep[];
+  updates: { ts: string; alert_id: number | null; zone: string; text: string }[];
+  distance_m: number; transit_s: number; hold_max_min: number;
+  battery: { now: number; reserve: number; after_flight_only: number };
+  why: string[]; limits: string[]; simulated: boolean;
+  coverage: { from: string; to: string; minutes: number; frames: number; patrol_frames_with_target: number;
+    patrol_looking_elsewhere: number; elsewhere_zones: string[] } | null;
+}
+
 export interface AskResult { answer: string; frames: number[]; trace: { tool: string; input?: unknown }[]; source: string; cached?: boolean }
 
 async function send<T>(path: string, method: string, body?: unknown): Promise<T> {
@@ -121,6 +136,7 @@ export const api = {
   frame: (id: number) => get<Frame & { detections: Detection[]; alerts: Alert[] }>(`/api/frames/${id}`),
   entities: () => get<Entity[]>("/api/entities"),
   incidents: () => get<Incident[]>("/api/incidents"),
+  responses: () => get<ResponsePlan[]>("/api/responses"),
   rules: () => get<RuleList>("/api/rules"),
   robustness: () => get<RobustSet[]>("/api/robustness"),
   draftRule: (text: string) => send<RuleDraft>("/api/rules/draft", "POST", { text }),

@@ -1,7 +1,10 @@
 "use client";
 import { useState } from "react";
-import { Incident, Mission, SEV, api, hhmm } from "@/lib/api";
+import { Incident, Mission, ResponsePlan, SEV, api, hhmm } from "@/lib/api";
+import { useDecisions } from "@/lib/decisions";
 import { useFetch } from "@/lib/useFetch";
+import { ResponseCard, planAt, useFlightSim } from "./ResponseCard";
+import { SiteMap } from "./SiteMap";
 import { Rich } from "./AskView";
 import { ClassDot, Empty, Panel, SeverityBadge, Spinner } from "./ui";
 
@@ -11,6 +14,7 @@ const RANK = { critical: 4, high: 3, medium: 2, low: 1, info: 0 };
 export function IncidentsView({ mission, onFrame }: { mission: Mission; onFrame: (id: number) => void }) {
   const incidents = useFetch<Incident[]>("incidents", api.incidents).data ?? null;
   const [picked, setPicked] = useState<string | null>(null);
+  const plans = useFetch<ResponsePlan[]>("responses", api.responses).data ?? [];
   if (!incidents) return <Empty><Spinner /></Empty>;
   if (!incidents.length) return <Empty>No incidents: nothing raised an alert on this mission.</Empty>;
 
@@ -63,14 +67,15 @@ export function IncidentsView({ mission, onFrame }: { mission: Mission; onFrame:
       <Panel key={sel.id} className="lg:col-span-8 lg:h-[78vh]" title="Case file" bodyClass="overflow-y-auto p-4"
         right={<span className="text-[11px] text-slate-500">
           {sel.report_source === "llm" ? `Report by ${mission.llm_name ?? "AI model"}` : "Report from template"}</span>}>
-        <CaseFile inc={sel} onFrame={onFrame} onIncident={setPicked} />
+        <CaseFile inc={sel} onFrame={onFrame} onIncident={setPicked} mission={mission}
+          plan={plans.find((p) => p.incident_id === sel.id)} />
       </Panel>
     </div>
   );
 }
 
-function CaseFile({ inc, onFrame, onIncident }: {
-  inc: Incident; onFrame: (id: number) => void; onIncident: (id: string) => void;
+function CaseFile({ inc, onFrame, onIncident, mission, plan }: {
+  inc: Incident; onFrame: (id: number) => void; onIncident: (id: string) => void; mission: Mission; plan?: ResponsePlan;
 }) {
   const r = inc.report;
   return (
@@ -101,6 +106,8 @@ function CaseFile({ inc, onFrame, onIncident }: {
         <span className={`mr-2 text-[10px] font-semibold uppercase tracking-wider ${SEV[inc.severity].text}`}>Assessment</span>
         <span className="text-slate-100">{r.assessment}</span>
       </section>
+
+      {plan && <ResponseFlight plan={plan} mission={mission} />}
 
       <div className="grid gap-4 md:grid-cols-2">
         <section>
@@ -173,6 +180,27 @@ function CaseFile({ inc, onFrame, onIncident }: {
         </details>
       )}
     </article>
+  );
+}
+
+function ResponseFlight({ plan, mission }: { plan: ResponsePlan; mission: Mission }) {
+  const d = useDecisions()[plan.id];
+  const { path, home } = planAt(plan, null);
+  const ghost = useFlightSim(path, d === "approved");
+  return (
+    <div className="grid gap-3 md:grid-cols-5">
+      <div className="self-start rounded-lg border border-ink-700 bg-ink-850 p-2 md:col-span-2">
+        <div className="aspect-[212/152]">
+          <SiteMap zones={mission.site.zones} size={mission.site.size} ghost={ghost}
+            highlight={plan.trigger.zone} drone={{ x: plan.start.x, y: plan.start.y, heading: 0 }}
+            route={d === "rejected" ? null : { path, home, approved: d === "approved" }} />
+        </div>
+        <p className="mt-1 px-1 text-[10.5px] text-slate-500">
+          <span className="text-teal-300">▲</span> drone when the plan was made · <span className="text-amber-300">◆</span> targets ·
+          dotted: return to dock</p>
+      </div>
+      <div className="md:col-span-3"><ResponseCard plan={plan} /></div>
+    </div>
   );
 }
 

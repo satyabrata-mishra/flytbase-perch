@@ -8,6 +8,17 @@ site:
   business_hours: {start: "07:00", end: "20:00"}
   night_hours: {start: "22:00", end: "05:30"}
 
+# Autonomous response flights (perch/response.py). The planner is deterministic: the LLM never flies the drone.
+response:
+  min_severity: high          # incidents below this get no flight plan
+  cruise_mps: 10              # transit speed between waypoints
+  drain_pct_per_min: 0.8      # median battery drain measured from this site's telemetry
+  reserve_pct: 30             # always land back at the dock with at least this much
+  max_hold_min: 20            # longest hold before handing over to the next drone or a guard
+  geofence_margin_m: 3        # waypoints stay this far inside the property boundary
+  altitude_m: {person: 30, vehicle: 35, hazard: 45}
+  orbit_radius_m: 15
+
 zones:
   - {id: main_gate,       name: Main Gate,        x: 100, y: 8,   w: 30, h: 16, kind: entry}
   - {id: parking,         name: Parking Lot,      x: 20,  y: 30,  w: 60, h: 40, kind: open}
