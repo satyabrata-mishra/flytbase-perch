@@ -50,6 +50,7 @@ backend/static/
 
 # ---------- Editors, OS, tools ----------
 .claude/
+.github/
 .github/modernize/
 .vscode/
 .idea/
@@ -62,3 +63,4 @@ desktop.ini
 # ---------- Not ours to publish ----------
 # The assignment brief (FlytBase PDF) stays local.
 Agentic AI Engineering Assignment/
+docs/
